@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NekWeb | Digital Engineering</title>
+    <link rel="icon" type="logo-img" href="images/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        
+        :root {
+            --bg-color: #050505;
+            --text-color: #e0e0e0;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-blur: 15px;
+            --metal-gradient: linear-gradient(to right, #888 0%, #fff 50%, #888 100%);
+            --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #444, #888);
+            border-radius: 4px;
+        }
+
+        
+        .cursor-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            transition: opacity 0.4s ease;
+            will-change: left, top;
+        }
+
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(5, 5, 5, 0.7);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            animation: slideDown 0.8s var(--ease-smooth) both;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            background: var(--metal-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: width 0.3s var(--ease-smooth);
+        }
+
+        .nav-links a:hover { color: #fff; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn-contact {
+            padding: 10px 25px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            transition: all 0.3s var(--ease-smooth);
+        }
+
+        .btn-contact:hover {
+            background: #fff;
+            color: #000 !important;
+            border-color: #fff;
+        }
+
+        
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        .hero-bg-effects {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            will-change: transform;
+            transition: transform 0.3s ease-out;
+        }
+
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            top: 20%; left: 10%;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: rgba(100, 100, 100, 0.1);
+            bottom: 20%; right: 10%;
+            animation: float 12s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(15px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: #ccc;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-smooth) 0.2s forwards;
+        }
+
+        .solo-badge {
+            color: #fff;
+            border-color: #fff;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-smooth) 0.4s forwards;
+        }
+
+        .metal-text {
+            background: var(--metal-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-smooth) 0.6s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-smooth) 0.8s forwards;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 40px rgba(255,255,255,0.4);
+        }
+
+        .btn-secondary {
+            border: 1px solid #333;
+            color: #fff;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.05);
+        }
+
+        
+        .section {
+            padding: 100px 10%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            margin-top: -40px;
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s var(--ease-smooth), border-color 0.4s;
+            will-change: transform;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: left 0.6s ease;
+        }
+        .service-card:hover::before { left: 100%; }
+
+        .accent-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.5) 100%);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .service-card p {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .tech-tags span {
+            display: inline-block;
+            padding: 5px 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 10px;
+            margin-bottom: 5px;
+            color: #aaa;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .tech-tags span {
+            border-color: rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.4s var(--ease-smooth), border-color 0.4s, box-shadow 0.4s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .pricing-card.popular {
+            border-color: rgba(255,255,255,0.4);
+            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.4) 100%);
+            box-shadow: 0 0 30px rgba(255,255,255,0.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .pricing-desc {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            min-height: 40px;
+        }
+
+        .price {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #888;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            color: #bbb;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li::before {
+            content: '✦';
+            color: #fff;
+            font-size: 0.8rem;
+        }
+
+        .pricing-card .btn-secondary {
+            width: 100%;
+            text-align: center;
+            border-color: #444;
+        }
+        
+        .pricing-card.popular .btn-secondary {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        
+        .quiz-section {
+            padding: 100px 10%;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .quiz-header p {
+            color: #888;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #fff;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .quiz-step {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .quiz-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-step h4 {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-smooth);
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.3);
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .quiz-option::after {
+            content: '→';
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .quiz-option:hover::after, .quiz-option.selected::after {
+            opacity: 1;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .quiz-nav button {
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .quiz-btn-back {
+            background: transparent;
+            color: #888;
+            border: 1px solid #333;
+        }
+
+        .quiz-btn-back:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .quiz-btn-next {
+            background: #fff;
+            color: #000;
+            margin-left: auto;
+        }
+
+        .quiz-btn-next:hover {
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .quiz-btn-next:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .quiz-result {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .quiz-result.active {
+            display: block;
+        }
+
+        .quiz-result-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: pulseIcon 2s infinite;
+        }
+
+        @keyframes pulseIcon {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .quiz-result h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .quiz-result p {
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .quiz-result .price-tag {
+            font-size: 2rem;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .quiz-result .btn-primary {
+            width: 100%;
+            max-width: 300px;
+            display: inline-block;
+        }
+
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .portfolio-item {
+            padding: 20px;
+            transition: all 0.3s var(--ease-smooth);
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover .image-slot {
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .image-slot {
+            width: 100%;
+            height: 300px;
+            background: rgba(0,0,0,0.4);
+            border: 1px dashed rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0; left: 0;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .portfolio-item:hover .image-slot img {
+            transform: scale(1.05);
+        }
+
+        .item-info { padding: 0 10px; }
+
+        .item-info h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 1100px;
+            max-height: 90vh;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.95);
+            transition: transform 0.4s var(--ease-smooth);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        
+        .modal-content::-webkit-scrollbar { width: 6px; }
+        .modal-content::-webkit-scrollbar-track { background: transparent; }
+        .modal-content::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        
+        .modal-gallery {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            background: #000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .gallery-nav:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .gallery-prev { left: 20px; }
+        .gallery-next { right: 20px; }
+
+        .modal-info {
+            padding: 40px;
+        }
+
+        .modal-info h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .modal-tech {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-desc {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        
+        .modal-desc h4 {
+            color: #fff;
+            margin: 20px 0 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .modal-desc ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-desc li {
+            margin-bottom: 8px;
+            color: #aaa;
+        }
+
+       
+        .footer {
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            padding: 60px;
+        }
+
+        .footer-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-content p { color: #888; margin-bottom: 30px; }
+
+        .footer-links {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: #fff; }
+
+        .copyright {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+
+        
+        @media (max-width: 1024px) {
+            .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+            .pricing-card.popular { transform: scale(1); }
+            .quiz-container { padding: 30px; }
+            .modal-gallery { height: 300px; }
+            .modal-info { padding: 25px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-actions { flex-direction: column; align-items: center; }
+            .section { padding: 60px 5%; }
+            .section-title { font-size: 2rem; }
+            .section-subtitle { margin-top: -30px; font-size: 0.9rem; }
+            .footer-content { padding: 30px; }
+            .footer-content h2 { font-size: 1.8rem; }
+            .cursor-glow { display: none; }
+            .pricing-grid { gap: 20px; }
+            .quiz-header h3 { font-size: 1.5rem; }
+            .quiz-option { padding: 15px; font-size: 0.9rem; }
+            .quiz-nav { flex-direction: column; }
+            .quiz-btn-next { margin-left: 0; width: 100%; }
+            .quiz-btn-back { width: 100%; }
+            .gallery-nav { width: 40px; height: 40px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <nav class="navbar">
+        <a href="#hero" class="logo-link">
+            <img src="logo.png" alt="NekWeb Logo" class="logo-img" onerror="this.style.display='none'">
+            <span class="logo-text">NekWeb</span>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#pricing">Прайс</a></li>
+            <li><a href="#portfolio">Работы</a></li>
+            <li><a href="#contact" class="btn-contact">Связаться</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="hero-bg-effects">
+            <div class="orb orb-1" data-speed="0.03"></div>
+            <div class="orb orb-2" data-speed="0.05"></div>
+        </div>
+        <div class="hero-content">
+            <div class="badge solo-badge">Solo Developer · Digital Engineering</div>
+            <h1 class="metal-text">Создаем цифровые<br>шедевры</h1>
+            <p class="subtitle">Разработка сайтов и веб-приложений на React, Node.js и современных технологиях. Прямой контакт с исполнителем, без посредников и бюрократии.</p>
+            <div class="hero-actions">
+                <a href="#pricing" class="btn-primary">Узнать цены</a>
+                <a href="#portfolio" class="btn-secondary">Смотреть работы</a>
+            </div>
+        </div>
+    </header>
+
+   
+    <section id="services" class="section">
+        <h2 class="section-title reveal">Что я <span class="metal-text">делаю</span></h2>
+        <div class="services-grid">
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.1s;">
+                <h3>Frontend</h3>
+                <p>React, Next.js, TypeScript. Создаем интерфейсы, которые работают молниеносно и выглядят премиально.</p>
+                <div class="tech-tags">
+                    <span>React</span><span>JS</span><span>CSS3</span>
+                </div>
+            </div>
+            <div class="service-card glass-panel accent-card reveal" style="transition-delay: 0.2s;">
+                <h3>Backend</h3>
+                <p>Node.js, Express, PostgreSQL. Надежная архитектура, базы данных и API под капотом вашего проекта.</p>
+                <div class="tech-tags">
+                    <span>Node.js</span><span>MongoDB</span><span>API</span>
+                </div>
+            </div>
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.3s;">
+                <h3>UI/UX Design</h3>
+                <p>Не просто красиво. Мы проектируем опыт пользователя так, чтобы конверсия росла, а бренд запоминался.</p>
+                <div class="tech-tags">
+                    <span>Figma</span><span>Motion</span><span>Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="pricing" class="section">
+        <h2 class="section-title reveal">Прозрачный <span class="metal-text">прайс</span></h2>
+        <p class="section-subtitle reveal" style="transition-delay: 0.1s;">Работаю один. Вы платите за качество и скорость, а не за офис и менеджеров.</p>
+        
+        <div class="pricing-grid">
+            
+            <div class="pricing-card glass-panel reveal" style="transition-delay: 0.2s;">
+                <div>
+                    <h3>Лендинг</h3>
+                    <p class="pricing-desc">Продающая страница для вашего продукта или услуги. Отличный старт.</p>
+                    <div class="price">15 000 – 20 000 <span>₽</span></div>
+                    <ul class="pricing-features">
+                        <li>Современный дизайн</li>
+                        <li>Адаптив под все устройства</li>
+                        <li>Быстрая загрузка</li>
+                        <li>Базовая SEO-оптимизация</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn-secondary">Заказать</a>
+            </div>
+
+           
+            <div class="pricing-card glass-panel popular reveal" style="transition-delay: 0.3s;">
+                <div class="popular-badge">Хит заказов</div>
+                <div>
+                    <h3>Сложный лендинг</h3>
+                    <p class="pricing-desc">Квизы, калькуляторы, сложные формы. Вовлекаем пользователя в процесс.</p>
+                    <div class="price">25 000 – 35 000 <span>₽</span></div>
+                    <ul class="pricing-features">
+                        <li>Всё из простого лендинга</li>
+                        <li>Интерактивные калькуляторы</li>
+                        <li>Многошаговые формы (квизы)</li>
+                        <li>Настройка аналитики</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn-secondary">Заказать</a>
+            </div>
+
+            
+            <div class="pricing-card glass-panel reveal" style="transition-delay: 0.4s;">
+                <div>
+                    <h3>Интернет-магазин</h3>
+                    <p class="pricing-desc">Полноценная e-commerce платформа (фуллстек, как проект AURA).</p>
+                    <div class="price">40 000 – 60 000 <span>₽</span></div>
+                    <ul class="pricing-features">
+                        <li>Каталог товаров и корзина</li>
+                        <li>Онлайн-оплата (Stripe/ЮKassa)</li>
+                        <li>Личный кабинет и админка</li>
+                        <li>Backend на Node.js</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn-secondary">Заказать</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="quiz" class="quiz-section">
+        <div class="quiz-container reveal">
+            <div class="quiz-header">
+                <h3 class="metal-text">Не знаете, что выбрать?</h3>
+                <p>Пройдите короткий тест, и я подскажу оптимальное решение.</p>
+            </div>
+
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar" id="quizProgressBar"></div>
+            </div>
+
+            
+            <div class="quiz-step active" id="step-1">
+                <h4>1. Какая у вас цель?</h4>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-value="landing" onclick="selectOption(this, 1)">Продать один товар или услугу</button>
+                    <button class="quiz-option" data-value="complex" onclick="selectOption(this, 1)">Собрать заявки через квиз/калькулятор</button>
+                    <button class="quiz-option" data-value="shop" onclick="selectOption(this, 1)">Запустить полноценный интернет-магазин</button>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn-next" onclick="nextStep(1)" disabled>Далее</button>
+                </div>
+            </div>
+
+            
+            <div class="quiz-step" id="step-2">
+                <h4>2. Насколько срочно нужен проект?</h4>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-value="fast" onclick="selectOption(this, 2)">Горит! Нужно в ближайшие 2 недели</button>
+                    <button class="quiz-option" data-value="normal" onclick="selectOption(this, 2)">Есть месяц, но без затягиваний</button>
+                    <button class="quiz-option" data-value="relax" onclick="selectOption(this, 2)">Время есть, главное — качество</button>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn-back" onclick="prevStep(2)">Назад</button>
+                    <button class="quiz-btn-next" onclick="nextStep(2)" disabled>Далее</button>
+                </div>
+            </div>
+
+            
+            <div class="quiz-step" id="step-3">
+                <h4>3. Есть ли у вас готовый дизайн или текст?</h4>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-value="have_all" onclick="selectOption(this, 3)">Да, всё готово (нужен только код)</button>
+                    <button class="quiz-option" data-value="have_some" onclick="selectOption(this, 3)">Есть наброски, нужна помощь</button>
+                    <button class="quiz-option" data-value="nothing" onclick="selectOption(this, 3)">Нет, нужен полный цикл под ключ</button>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn-back" onclick="prevStep(3)">Назад</button>
+                    <button class="quiz-btn-next" onclick="showResult()" disabled>Узнать результат</button>
+                </div>
+            </div>
+
+            
+            <div class="quiz-result" id="quizResult">
+                <div class="quiz-result-icon">⚡</div>
+                <h4>Ваш идеальный вариант:</h4>
+                <p id="resultTitle" style="font-family: 'Cinzel', serif; font-size: 1.8rem; color: #fff; margin-bottom: 10px;">Лендинг</p>
+                <span class="price-tag" id="resultPrice">15 000 – 20 000 ₽</span>
+                <p id="resultDesc">Отличный выбор для старта. Я свяжусь с вами, чтобы обсудить детали.</p>
+                <a href="https://t.me/your_telegram" target="_blank" class="btn-primary" id="resultBtn">Обсудить проект в Telegram</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="portfolio" class="section">
+        <h2 class="section-title reveal">Мои <span class="metal-text">работы</span></h2>
+        <div class="portfolio-grid">
+            
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.1s;" 
+                 onclick="openModal('aura')">
+                <div class="image-slot">
+                    <img src="images/1.png" alt="AURA">
+                </div>
+                <div class="item-info">
+                    <h3>E-Commerce Platform (AURA)</h3>
+                    <p>React / Node.js / Stripe API</p>
+                </div>
+            </div>
+
+            
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.2s;" 
+                 onclick="openModal('yasno')">
+                <div class="image-slot">
+                    <img src="images/S1.png" alt="ЯСНО.">
+                </div>
+                <div class="item-info">
+                    <h3>Corporate Website (Ясно)</h3>
+                    <p>Next.js / Framer Motion</p>
+                </div>
+            </div>
+
+            
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.3s;" 
+                 onclick="openModal('rift')">
+                <div class="image-slot">
+                    <img src="images/RIFT1.png" alt="RIFT SHOP">
+                </div>
+                <div class="item-info">
+                    <h3>RIFT SHOP</h3>
+                    <p>Next.js / Node.js / E-Commerce</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer id="contact" class="footer">
+    <div class="footer-content glass-panel reveal">
+        <h2 class="metal-text">Готовы к старту?</h2>
+        <p>Напишите мне напрямую, обсудим ваш проект и сроки. Я всегда на связи.</p>
+        
+        <a href="https://t.me/Epepqjd" target="_blank" rel="noopener noreferrer" class="btn-primary">Написать мне</a>
+        
+        <div class="footer-links">
+            <a href="https://t.me/NekWebChannel" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://github.com/rainsw3pt" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.tiktok.com/@nekweb0" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+        
+        <p class="copyright">&copy; 2026 NekWeb · Solo Developer. All rights reserved. <br> nekweb123@inbox.ru</p>
+    </div>
+</footer>
+
+    
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            
+            <div class="modal-gallery">
+                
+                <img src="" alt="Project Image" id="modalImage">
+                <button class="gallery-nav gallery-prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="gallery-nav gallery-next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+            
+            <div class="modal-info">
+                <h2 id="modalTitle">Название проекта</h2>
+                <div class="modal-tech" id="modalTech">Стек технологий</div>
+                
+                <div class="modal-desc" id="modalDesc">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            
+            const cursorGlow = document.getElementById('cursorGlow');
+            if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+                let mouseX = 0, mouseY = 0;
+                let currentX = 0, currentY = 0;
+                const ease = 0.15;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                function animateCursor() {
+                    currentX += (mouseX - currentX) * ease;
+                    currentY += (mouseY - currentY) * ease;
+                    cursorGlow.style.left = currentX + 'px';
+                    cursorGlow.style.top = currentY + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+
+                document.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
+                document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
+            }
+
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            
+            const hero = document.querySelector('.hero');
+            const orbs = document.querySelectorAll('.orb');
+
+            if (hero && orbs.length && window.matchMedia('(pointer: fine)').matches) {
+                hero.addEventListener('mousemove', (e) => {
+                    const x = (window.innerWidth / 2 - e.clientX) / 50;
+                    const y = (window.innerHeight / 2 - e.clientY) / 50;
+
+                    orbs.forEach(orb => {
+                        const speed = parseFloat(orb.dataset.speed) || 0.03;
+                        orb.style.transform = `translate(${x * speed * 30}px, ${y * speed * 30}px)`;
+                    });
+                });
+
+                hero.addEventListener('mouseleave', () => {
+                    orbs.forEach(orb => orb.style.transform = 'translate(0, 0)');
+                });
+            }
+
+           
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (!target) return;
+
+                    e.preventDefault();
+                    if (targetId === '#hero') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            
+            const nav = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 100) {
+                    nav.style.background = 'rgba(5, 5, 5, 0.9)';
+                    nav.style.padding = '12px 50px';
+                } else {
+                    nav.style.background = 'rgba(5, 5, 5, 0.7)';
+                    nav.style.padding = '20px 50px';
+                }
+            }, { passive: true });
+
+        });
+
+        
+        let quizData = {
+            1: null,
+            2: null,
+            3: null
+        };
+
+        const totalSteps = 3;
+        const progressBar = document.getElementById('quizProgressBar');
+
+        function updateProgress(step) {
+            const percent = ((step - 1) / totalSteps) * 100;
+            progressBar.style.width = percent + '%';
+        }
+
+        function selectOption(button, step) {
+            const options = button.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            button.classList.add('selected');
+            quizData[step] = button.getAttribute('data-value');
+            
+            const nextBtn = button.closest('.quiz-step').querySelector('.quiz-btn-next');
+            if (nextBtn) {
+                nextBtn.disabled = false;
+            }
+        }
+
+        function nextStep(currentStep) {
+            if (!quizData[currentStep]) return;
+
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            const nextStepEl = document.getElementById('step-' + (currentStep + 1));
+            if (nextStepEl) {
+                nextStepEl.classList.add('active');
+                updateProgress(currentStep + 1);
+            }
+        }
+
+        function prevStep(currentStep) {
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            const prevStepEl = document.getElementById('step-' + (currentStep - 1));
+            if (prevStepEl) {
+                prevStepEl.classList.add('active');
+                updateProgress(currentStep - 1);
+            }
+        }
+
+        function showResult() {
+            if (!quizData[3]) return;
+
+            document.getElementById('step-3').classList.remove('active');
+            progressBar.style.width = '100%';
+            
+            const resultTitle = document.getElementById('resultTitle');
+            const resultPrice = document.getElementById('resultPrice');
+            const resultDesc = document.getElementById('resultDesc');
+            const resultBtn = document.getElementById('resultBtn');
+
+            let title = "";
+            let price = "";
+            let desc = "";
+            let tgText = "";
+
+            if (quizData[1] === 'landing') {
+                title = "Простой лендинг";
+                price = "15 000 – 20 000 ₽";
+                desc = "Идеально для быстрой продажи одного продукта или услуги. Я сделаю его стильным и конверсионным.";
+                tgText = "Привет! Прошел квиз на NekWeb. Хочу простой лендинг. ";
+            } else if (quizData[1] === 'complex') {
+                title = "Сложный лендинг";
+                price = "25 000 – 35 000 ₽";
+                desc = "Квизы, калькуляторы и сложные формы — отличный способ вовлечь клиента и собрать заявки.";
+                tgText = "Привет! Прошел квиз на NekWeb. Хочу сложный лендинг. ";
+            } else if (quizData[1] === 'shop') {
+                title = "Интернет-магазин";
+                price = "40 000 – 60 000 ₽";
+                desc = "Полноценная e-commerce платформа. Каталог, корзина, оплата — всё под ключ.";
+                tgText = "Привет! Прошел квиз на NekWeb. Хочу интернет-магазин. ";
+            }
+
+            if (quizData[2] === 'fast') tgText += "Сроки горят (нужно быстро). ";
+            if (quizData[3] === 'nothing') tgText += "Дизайн и тексты нужны под ключ.";
+
+            resultTitle.textContent = title;
+            resultPrice.textContent = price;
+            resultDesc.textContent = desc;
+            
+            const encodedText = encodeURIComponent(tgText);
+            resultBtn.href = `https://t.me/your_telegram?text=${encodedText}`;
+
+            document.getElementById('quizResult').classList.add('active');
+        }
+
+       
+        const projects = {
+            'aura': {
+                title: "AURA E-Commerce",
+                tech: "React / Node.js / Stripe API",
+                images: [ 
+                    "images/1.png",
+                    "images/3.png", 
+                    "images/4.png",
+                    "images/5.png",
+                    "images/6.png",
+                    "images/7.png",
+                    "images/8.png",
+                    "images/9.png",
+                    "images/10.png",
+                    "images/11.png",
+                    "images/12.png",
+                    "images/13.png",
+                    "images/14.png",
+                    "images/15.png",
+                    "images/16.png",
+    
+                ],
+                description: `
+                    <p>Полноценная e-commerce платформа для премиального бренда техники.</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Разработан кастомный дизайн с нуля в Figma и Canva.</li>
+                        <li>Написан фронтенд на React с использованием Redux для корзины.</li>
+                        <li>Создан бэкенд на Node.js (Express) с базой данных PostgreSQL.</li>
+                        <li>Настроена админ-панель для управления товарами.</li>
+                    </ul>
+                    <p><strong>Результат:</strong> Увеличение конверсии на 35% по сравнению со старым сайтом.</p>
+                `
+            },
+            'yasno': {
+                title: "Ясно — Corporate Website",
+                tech: "Next.js / Framer Motion",
+                images: [
+                    "images/S2.png", 
+                    "images/S3.png", 
+                    "images/S4.png",
+                    "images/S5.png",  
+                    "images/S6.png",  
+                ],
+                description: `
+                    <p>Корпоративный сайт для Стоматологии.</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Создан премиальный дизайн в светлых тонах.</li>
+                        <li>Верстка на js с оптимизацией под SEO.</li>
+                        <li>Добавлены сложные анимации переходов на Framer Motion.</li>
+                        <li>Форма заявок на почту для сбора лидов.</li>
+                    </ul>
+                `
+            },
+            'rift': {
+                title: "RIFT SHOP",
+                tech: "Next.js / Node.js / E-Commerce",
+                images: [
+                    "images/RIFT2.png",
+                    "images/RIFT3.png",
+                    "images/RIFT4.png",
+                    "images/RIFT5.png",
+                    "images/RIFT6.png",
+                    "images/RIFT7.png",
+                    "images/RIFT8.png",
+                ],
+                description: `
+                    <p>Стритвир-магазин с ограниченными дропами товаров.</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Разработан агрессивный Бело-черный дизайн.</li>
+                        <li>Настроена высокая скорость загрузки страниц (Next.js SSG).</li>
+                        <li>Корзина которая не сбрасывается.</li>
+                    </ul>
+                `
+            }
+        };
+
+        let currentProject = null;
+        let currentImageIndex = 0;
+
+        function openModal(projectId) {
+            currentProject = projects[projectId];
+            if (!currentProject) return;
+
+            currentImageIndex = 0;
+            
+           
+            document.getElementById('modalTitle').textContent = currentProject.title;
+            document.getElementById('modalTech').textContent = currentProject.tech;
+            document.getElementById('modalDesc').innerHTML = currentProject.description;
+            
+            
+            updateModalImage();
+
+            
+            document.getElementById('projectModal').classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = ''; 
+        }
+
+        
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+       
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('projectModal').classList.contains('active')) {
+                closeModal();
+            }
+            
+            if (document.getElementById('projectModal').classList.contains('active')) {
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'ArrowRight') changeSlide(1);
+            }
+        });
+
+        function updateModalImage() {
+            const imgElement = document.getElementById('modalImage');
+            imgElement.src = currentProject.images[currentImageIndex];
+            
+            
+            const navs = document.querySelectorAll('.gallery-nav');
+            if (currentProject.images.length <= 1) {
+                navs.forEach(nav => nav.style.display = 'none');
+            } else {
+                navs.forEach(nav => nav.style.display = 'flex');
+            }
+        }
+
+        function changeSlide(direction) {
+            if (!currentProject || currentProject.images.length <= 1) return;
+
+            currentImageIndex += direction;
+
+            
+            if (currentImageIndex >= currentProject.images.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = currentProject.images.length - 1;
+            }
+
+            updateModalImage();
+        }
+    </script>
+</body>
+</html>
