@@ -717,10 +717,10 @@
 
         
         .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
-        }
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 40px;
+       }
 
         .portfolio-item {
             padding: 20px;
@@ -1199,12 +1199,13 @@
     </section>
 
     
+       
     <section id="portfolio" class="section">
         <h2 class="section-title reveal">Мои <span class="metal-text">работы</span></h2>
+        
         <div class="portfolio-grid">
             
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.1s;" 
-                 onclick="openModal('aura')">
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.1s;" onclick="openModal('aura')">
                 <div class="image-slot">
                     <img src="images/1.png" alt="AURA">
                 </div>
@@ -1214,11 +1215,10 @@
                 </div>
             </div>
 
-            
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.2s;" 
-                 onclick="openModal('yasno')">
+           
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.2s;" onclick="openModal('yasno')">
                 <div class="image-slot">
-                    <img src="images/S1.png" alt="ЯСНО.">
+                    <img src="images/S1.png" alt="Ясно">
                 </div>
                 <div class="item-info">
                     <h3>Corporate Website (Ясно)</h3>
@@ -1227,14 +1227,50 @@
             </div>
 
             
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.3s;" 
-                 onclick="openModal('rift')">
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.3s;" onclick="openModal('rift')">
                 <div class="image-slot">
                     <img src="images/RIFT1.png" alt="RIFT SHOP">
                 </div>
                 <div class="item-info">
                     <h3>RIFT SHOP</h3>
                     <p>Next.js / Node.js / E-Commerce</p>
+                </div>
+            </div>
+
+           
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.4s;" onclick="openModal('neknet')">
+                <div class="image-slot">
+                    
+                    <span style="position: absolute; z-index: 1; color: #555;"></span>
+                    <img src="images/NEK1.png" alt="NEKNET" onerror="this.style.display='none'">
+                </div>
+                <div class="item-info">
+                    <h3>NEKNET (В разработке) <span style="font-size: 0.7rem; color: #ffd700; border: 1px solid #ffd700; padding: 2px 5px; border-radius: 4px; margin-left: 5px;">Soon</span></h3>
+                    <p>React / Node.js / WebSockets</p>
+                </div>
+            </div>
+
+            
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.5s;" onclick="openModal('project4')">
+                <div class="image-slot">
+                    <span style="position: absolute; z-index: 1; color: #555;"></span>
+                   <img src="images/Л1.png" alt="Logistic Glass" onerror="this.style.display='none'">
+                </div>
+                <div class="item-info">
+                    <h3>Logistic Glass</h3>
+                    <p>Next.js / Tailwind</p>
+                </div>
+            </div>
+
+            
+            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.6s;" onclick="openModal('project5')">
+                <div class="image-slot">
+                    <span style="position: absolute; z-index: 1; color: #555;"></span>
+                    <img src="images/AS1.png" alt="AURA SOUND" onerror="this.style.display='none'">
+                </div>
+                <div class="item-info">
+                    <h3>AURA SOUND</h3>
+                    <p>CSS / JavaScript</p>
                 </div>
             </div>
         </div>
@@ -1281,348 +1317,394 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
+   <script>
+    document.addEventListener('DOMContentLoaded', () => {
 
-            
-            const cursorGlow = document.getElementById('cursorGlow');
-            if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
-                let mouseX = 0, mouseY = 0;
-                let currentX = 0, currentY = 0;
-                const ease = 0.15;
+       
+        const cursorGlow = document.getElementById('cursorGlow');
+        if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+            let mouseX = 0, mouseY = 0;
+            let currentX = 0, currentY = 0;
+            const ease = 0.15;
 
-                document.addEventListener('mousemove', (e) => {
-                    mouseX = e.clientX;
-                    mouseY = e.clientY;
-                });
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
 
-                function animateCursor() {
-                    currentX += (mouseX - currentX) * ease;
-                    currentY += (mouseY - currentY) * ease;
-                    cursorGlow.style.left = currentX + 'px';
-                    cursorGlow.style.top = currentY + 'px';
-                    requestAnimationFrame(animateCursor);
+            function animateCursor() {
+                currentX += (mouseX - currentX) * ease;
+                currentY += (mouseY - currentY) * ease;
+                cursorGlow.style.left = currentX + 'px';
+                cursorGlow.style.top = currentY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            document.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
+            document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
+        }
+
+       
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
                 }
-                animateCursor();
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
 
-                document.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
-                document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
-            }
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-            
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+       
+        const hero = document.querySelector('.hero');
+        const orbs = document.querySelectorAll('.orb');
 
-            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        if (hero && orbs.length && window.matchMedia('(pointer: fine)').matches) {
+            hero.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth / 2 - e.clientX) / 50;
+                const y = (window.innerHeight / 2 - e.clientY) / 50;
 
-            
-            const hero = document.querySelector('.hero');
-            const orbs = document.querySelectorAll('.orb');
-
-            if (hero && orbs.length && window.matchMedia('(pointer: fine)').matches) {
-                hero.addEventListener('mousemove', (e) => {
-                    const x = (window.innerWidth / 2 - e.clientX) / 50;
-                    const y = (window.innerHeight / 2 - e.clientY) / 50;
-
-                    orbs.forEach(orb => {
-                        const speed = parseFloat(orb.dataset.speed) || 0.03;
-                        orb.style.transform = `translate(${x * speed * 30}px, ${y * speed * 30}px)`;
-                    });
-                });
-
-                hero.addEventListener('mouseleave', () => {
-                    orbs.forEach(orb => orb.style.transform = 'translate(0, 0)');
-                });
-            }
-
-           
-            const navbarHeight = document.querySelector('.navbar').offsetHeight;
-
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const target = document.querySelector(targetId);
-                    if (!target) return;
-
-                    e.preventDefault();
-                    if (targetId === '#hero') {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else {
-                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
-                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-                    }
+                orbs.forEach(orb => {
+                    const speed = parseFloat(orb.dataset.speed) || 0.03;
+                    orb.style.transform = `translate(${x * speed * 30}px, ${y * speed * 30}px)`;
                 });
             });
 
-            
-            const nav = document.querySelector('.navbar');
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.pageYOffset;
-                if (currentScroll > 100) {
-                    nav.style.background = 'rgba(5, 5, 5, 0.9)';
-                    nav.style.padding = '12px 50px';
+            hero.addEventListener('mouseleave', () => {
+                orbs.forEach(orb => orb.style.transform = 'translate(0, 0)');
+            });
+        }
+
+        
+        const navbarHeight = document.querySelector('.navbar').offsetHeight;
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (!target) return;
+
+                e.preventDefault();
+                if (targetId === '#hero') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
-                    nav.style.background = 'rgba(5, 5, 5, 0.7)';
-                    nav.style.padding = '20px 50px';
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
                 }
-            }, { passive: true });
-
+            });
         });
 
         
-        let quizData = {
-            1: null,
-            2: null,
-            3: null
-        };
-
-        const totalSteps = 3;
-        const progressBar = document.getElementById('quizProgressBar');
-
-        function updateProgress(step) {
-            const percent = ((step - 1) / totalSteps) * 100;
-            progressBar.style.width = percent + '%';
-        }
-
-        function selectOption(button, step) {
-            const options = button.parentElement.querySelectorAll('.quiz-option');
-            options.forEach(opt => opt.classList.remove('selected'));
-            
-            button.classList.add('selected');
-            quizData[step] = button.getAttribute('data-value');
-            
-            const nextBtn = button.closest('.quiz-step').querySelector('.quiz-btn-next');
-            if (nextBtn) {
-                nextBtn.disabled = false;
-            }
-        }
-
-        function nextStep(currentStep) {
-            if (!quizData[currentStep]) return;
-
-            document.getElementById('step-' + currentStep).classList.remove('active');
-            const nextStepEl = document.getElementById('step-' + (currentStep + 1));
-            if (nextStepEl) {
-                nextStepEl.classList.add('active');
-                updateProgress(currentStep + 1);
-            }
-        }
-
-        function prevStep(currentStep) {
-            document.getElementById('step-' + currentStep).classList.remove('active');
-            const prevStepEl = document.getElementById('step-' + (currentStep - 1));
-            if (prevStepEl) {
-                prevStepEl.classList.add('active');
-                updateProgress(currentStep - 1);
-            }
-        }
-
-        function showResult() {
-            if (!quizData[3]) return;
-
-            document.getElementById('step-3').classList.remove('active');
-            progressBar.style.width = '100%';
-            
-            const resultTitle = document.getElementById('resultTitle');
-            const resultPrice = document.getElementById('resultPrice');
-            const resultDesc = document.getElementById('resultDesc');
-            const resultBtn = document.getElementById('resultBtn');
-
-            let title = "";
-            let price = "";
-            let desc = "";
-            let tgText = "";
-
-            if (quizData[1] === 'landing') {
-                title = "Простой лендинг";
-                price = "15 000 – 20 000 ₽";
-                desc = "Идеально для быстрой продажи одного продукта или услуги. Я сделаю его стильным и конверсионным.";
-                tgText = "Привет! Прошел квиз на NekWeb. Хочу простой лендинг. ";
-            } else if (quizData[1] === 'complex') {
-                title = "Сложный лендинг";
-                price = "25 000 – 35 000 ₽";
-                desc = "Квизы, калькуляторы и сложные формы — отличный способ вовлечь клиента и собрать заявки.";
-                tgText = "Привет! Прошел квиз на NekWeb. Хочу сложный лендинг. ";
-            } else if (quizData[1] === 'shop') {
-                title = "Интернет-магазин";
-                price = "40 000 – 60 000 ₽";
-                desc = "Полноценная e-commerce платформа. Каталог, корзина, оплата — всё под ключ.";
-                tgText = "Привет! Прошел квиз на NekWeb. Хочу интернет-магазин. ";
-            }
-
-            if (quizData[2] === 'fast') tgText += "Сроки горят (нужно быстро). ";
-            if (quizData[3] === 'nothing') tgText += "Дизайн и тексты нужны под ключ.";
-
-            resultTitle.textContent = title;
-            resultPrice.textContent = price;
-            resultDesc.textContent = desc;
-            
-            const encodedText = encodeURIComponent(tgText);
-            resultBtn.href = `https://t.me/your_telegram?text=${encodedText}`;
-
-            document.getElementById('quizResult').classList.add('active');
-        }
-
-       
-        const projects = {
-            'aura': {
-                title: "AURA E-Commerce",
-                tech: "React / Node.js / Stripe API",
-                images: [ 
-                    "images/1.png",
-                    "images/3.png", 
-                    "images/4.png",
-                    "images/5.png",
-                    "images/6.png",
-                    "images/7.png",
-                    "images/8.png",
-                    "images/9.png",
-                    "images/10.png",
-                    "images/11.png",
-                    "images/12.png",
-                    "images/13.png",
-                    "images/14.png",
-                    "images/15.png",
-                    "images/16.png",
-    
-                ],
-                description: `
-                    <p>Полноценная e-commerce платформа для премиального бренда техники.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Разработан кастомный дизайн с нуля в Figma и Canva.</li>
-                        <li>Написан фронтенд на React с использованием Redux для корзины.</li>
-                        <li>Создан бэкенд на Node.js (Express) с базой данных PostgreSQL.</li>
-                        <li>Настроена админ-панель для управления товарами.</li>
-                    </ul>
-                    <p><strong>Результат:</strong> Увеличение конверсии на 35% по сравнению со старым сайтом.</p>
-                `
-            },
-            'yasno': {
-                title: "Ясно — Corporate Website",
-                tech: "Next.js / Framer Motion",
-                images: [
-                    "images/S2.png", 
-                    "images/S3.png", 
-                    "images/S4.png",
-                    "images/S5.png",  
-                    "images/S6.png",  
-                ],
-                description: `
-                    <p>Корпоративный сайт для Стоматологии.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Создан премиальный дизайн в светлых тонах.</li>
-                        <li>Верстка на js с оптимизацией под SEO.</li>
-                        <li>Добавлены сложные анимации переходов на Framer Motion.</li>
-                        <li>Форма заявок на почту для сбора лидов.</li>
-                    </ul>
-                `
-            },
-            'rift': {
-                title: "RIFT SHOP",
-                tech: "Next.js / Node.js / E-Commerce",
-                images: [
-                    "images/RIFT2.png",
-                    "images/RIFT3.png",
-                    "images/RIFT4.png",
-                    "images/RIFT5.png",
-                    "images/RIFT6.png",
-                    "images/RIFT7.png",
-                    "images/RIFT8.png",
-                ],
-                description: `
-                    <p>Стритвир-магазин с ограниченными дропами товаров.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Разработан агрессивный Бело-черный дизайн.</li>
-                        <li>Настроена высокая скорость загрузки страниц (Next.js SSG).</li>
-                        <li>Корзина которая не сбрасывается.</li>
-                    </ul>
-                `
-            }
-        };
-
-        let currentProject = null;
-        let currentImageIndex = 0;
-
-        function openModal(projectId) {
-            currentProject = projects[projectId];
-            if (!currentProject) return;
-
-            currentImageIndex = 0;
-            
-           
-            document.getElementById('modalTitle').textContent = currentProject.title;
-            document.getElementById('modalTech').textContent = currentProject.tech;
-            document.getElementById('modalDesc').innerHTML = currentProject.description;
-            
-            
-            updateModalImage();
-
-            
-            document.getElementById('projectModal').classList.add('active');
-            document.body.style.overflow = 'hidden'; 
-        }
-
-        function closeModal() {
-            document.getElementById('projectModal').classList.remove('active');
-            document.body.style.overflow = ''; 
-        }
-
-        
-        document.getElementById('projectModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-
-       
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && document.getElementById('projectModal').classList.contains('active')) {
-                closeModal();
-            }
-            
-            if (document.getElementById('projectModal').classList.contains('active')) {
-                if (e.key === 'ArrowLeft') changeSlide(-1);
-                if (e.key === 'ArrowRight') changeSlide(1);
-            }
-        });
-
-        function updateModalImage() {
-            const imgElement = document.getElementById('modalImage');
-            imgElement.src = currentProject.images[currentImageIndex];
-            
-            
-            const navs = document.querySelectorAll('.gallery-nav');
-            if (currentProject.images.length <= 1) {
-                navs.forEach(nav => nav.style.display = 'none');
+        const nav = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                nav.style.background = 'rgba(5, 5, 5, 0.9)';
+                nav.style.padding = '12px 50px';
             } else {
-                navs.forEach(nav => nav.style.display = 'flex');
+                nav.style.background = 'rgba(5, 5, 5, 0.7)';
+                nav.style.padding = '20px 50px';
             }
+        }, { passive: true });
+
+    });
+
+    
+    let quizData = {
+        1: null,
+        2: null,
+        3: null
+    };
+
+    const totalSteps = 3;
+    const progressBar = document.getElementById('quizProgressBar');
+
+    function updateProgress(step) {
+        const percent = ((step - 1) / totalSteps) * 100;
+        progressBar.style.width = percent + '%';
+    }
+
+    function selectOption(button, step) {
+        const options = button.parentElement.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.classList.remove('selected'));
+        
+        button.classList.add('selected');
+        quizData[step] = button.getAttribute('data-value');
+        
+        const nextBtn = button.closest('.quiz-step').querySelector('.quiz-btn-next');
+        if (nextBtn) {
+            nextBtn.disabled = false;
+        }
+    }
+
+    function nextStep(currentStep) {
+        if (!quizData[currentStep]) return;
+
+        document.getElementById('step-' + currentStep).classList.remove('active');
+        const nextStepEl = document.getElementById('step-' + (currentStep + 1));
+        if (nextStepEl) {
+            nextStepEl.classList.add('active');
+            updateProgress(currentStep + 1);
+        }
+    }
+
+    function prevStep(currentStep) {
+        document.getElementById('step-' + currentStep).classList.remove('active');
+        const prevStepEl = document.getElementById('step-' + (currentStep - 1));
+        if (prevStepEl) {
+            prevStepEl.classList.add('active');
+            updateProgress(currentStep - 1);
+        }
+    }
+
+    function showResult() {
+        if (!quizData[3]) return;
+
+        document.getElementById('step-3').classList.remove('active');
+        progressBar.style.width = '100%';
+        
+        const resultTitle = document.getElementById('resultTitle');
+        const resultPrice = document.getElementById('resultPrice');
+        const resultDesc = document.getElementById('resultDesc');
+        const resultBtn = document.getElementById('resultBtn');
+
+        let title = "";
+        let price = "";
+        let desc = "";
+        let tgText = "";
+
+        if (quizData[1] === 'landing') {
+            title = "Простой лендинг";
+            price = "15 000 – 20 000 ₽";
+            desc = "Идеально для быстрой продажи одного продукта или услуги. Я сделаю его стильным и конверсионным.";
+            tgText = "Привет! Прошел квиз на NekWeb. Хочу простой лендинг. ";
+        } else if (quizData[1] === 'complex') {
+            title = "Сложный лендинг";
+            price = "25 000 – 35 000 ₽";
+            desc = "Квизы, калькуляторы и сложные формы — отличный способ вовлечь клиента и собрать заявки.";
+            tgText = "Привет! Прошел квиз на NekWeb. Хочу сложный лендинг. ";
+        } else if (quizData[1] === 'shop') {
+            title = "Интернет-магазин";
+            price = "40 000 – 60 000 ₽";
+            desc = "Полноценная e-commerce платформа. Каталог, корзина, оплата — всё под ключ.";
+            tgText = "Привет! Прошел квиз на NekWeb. Хочу интернет-магазин. ";
         }
 
-        function changeSlide(direction) {
-            if (!currentProject || currentProject.images.length <= 1) return;
+        if (quizData[2] === 'fast') tgText += "Сроки горят (нужно быстро). ";
+        if (quizData[3] === 'nothing') tgText += "Дизайн и тексты нужны под ключ.";
 
-            currentImageIndex += direction;
+        resultTitle.textContent = title;
+        resultPrice.textContent = price;
+        resultDesc.textContent = desc;
+        
+        const encodedText = encodeURIComponent(tgText);
+        resultBtn.href = `https://t.me/your_telegram?text=${encodedText}`;
 
-            
-            if (currentImageIndex >= currentProject.images.length) {
-                currentImageIndex = 0;
-            } else if (currentImageIndex < 0) {
-                currentImageIndex = currentProject.images.length - 1;
-            }
+        document.getElementById('quizResult').classList.add('active');
+    }
 
-            updateModalImage();
+    
+    const projects = {
+        'aura': {
+            title: "AURA E-Commerce",
+            tech: "React / Node.js / Stripe API",
+            images: [ 
+                "images/1.png", "images/3.png", "images/4.png", "images/5.png", "images/6.png",
+                "images/7.png", "images/8.png", "images/9.png", "images/10.png", "images/11.png",
+                "images/12.png", "images/13.png", "images/14.png", "images/15.png", "images/16.png"
+            ],
+            description: `
+                <p>Полноценная e-commerce платформа для премиального бренда техники.</p>
+                <h4>Что было сделано:</h4>
+                <ul>
+                    <li>Разработан кастомный дизайн с нуля в Figma и Canva.</li>
+                    <li>Написан фронтенд на React с использованием Redux для корзины.</li>
+                    <li>Создан бэкенд на Node.js (Express) с базой данных PostgreSQL.</li>
+                    <li>Настроена админ-панель для управления товарами.</li>
+                </ul>
+                <p><strong>Результат:</strong> Увеличение конверсии на 35% по сравнению со старым сайтом.</p>
+            `
+        },
+        'yasno': {
+            title: "Ясно — Corporate Website",
+            tech: "Next.js / Framer Motion",
+            images: [
+                "images/S1.png", "images/S2.png", "images/S3.png", "images/S4.png", "images/S5.png", "images/S6.png"
+            ],
+            description: `
+                <p>Корпоративный сайт для Стоматологии.</p>
+                <h4>Что было сделано:</h4>
+                <ul>
+                    <li>Создан премиальный дизайн в светлых тонах.</li>
+                    <li>Верстка на js с оптимизацией под SEO.</li>
+                    <li>Добавлены сложные анимации переходов на Framer Motion.</li>
+                    <li>Форма заявок на почту для сбора лидов.</li>
+                </ul>
+            `
+        },
+        'rift': {
+            title: "RIFT SHOP",
+            tech: "Next.js / Node.js / E-Commerce",
+            images: [
+                "images/RIFT1.png", "images/RIFT2.png", "images/RIFT3.png", "images/RIFT4.png", "images/RIFT5.png",
+                "images/RIFT6.png", "images/RIFT7.png", "images/RIFT8.png"
+            ],
+            description: `
+                <p>Стритвир-магазин с ограниченными дропами товаров.</p>
+                <h4>Что было сделано:</h4>
+                <ul>
+                    <li>Разработан агрессивный Бело-черный дизайн.</li>
+                    <li>Настроена высокая скорость загрузки страниц (Next.js SSG).</li>
+                    <li>Корзина которая не сбрасывается.</li>
+                </ul>
+            `         
+        },
+        'neknet': {
+            title: "NEKNET (In Development)",
+            tech: "React / Node.js / WebSockets",
+            images: [
+                
+                "images/NEK1.png", 
+                "images/NEK2.png", 
+                "images/NEK3.png", 
+                "images/NEK4.png", 
+                "images/NEK5.png"
+            ],
+            description: `
+                <p><strong>Внимание: Проект находится в активной разработке.</strong></p>
+                <p>Анонимная социальная сеть с акцентом на приватность и безопасность.</p>
+                <h4>Что уже сделано:</h4>
+                <ul>
+                    <li>Спроектирован премиальный темный интерфейс (UI/UX).</li>
+                    <li>Написана фронтенд-часть на React (Лента, Треды, Профиль).</li>
+                    <li>Внедрена система мультиязычности (RU/EN) и тарифные планы.</li>
+                </ul>
+                <h4>В планах:</h4>
+                <ul>
+                    <li>Создание серверной части на Node.js и базы данных.</li>
+                    <li>Система комментариев, лайков и репостов.</li>
+                    <li>Интеграция платежной системы.</li>
+                </ul>
+            `
+        },
+        'project4': {
+            title: "Logistic Glass",
+            tech: "Next.js / Tailwind",
+            images: [
+                "images/Л1.png",
+                "images/Л2.png", 
+                "images/Л3.png",
+                "images/Л4.png",
+            ], 
+            description: `
+                <p>Корпоративный лендинг для логистической компании.</p>
+                <h4>Что было сделано:</h4>
+                <ul>
+                    <li>Премиальный дизайн в стиле Glassmorphism.</li>
+                    <li>Удобная структура и понятный пользовательский путь.</li>
+                    <li>Адаптивная верстка и интерактивные элементы.</li>
+                </ul>
+            `
+        },
+        'project5': {
+            title: "Project Beta",
+            tech: "React Native / Firebase",
+            images: [
+                "images/AS1.png",
+                "images/AS2.png",
+                "images/AS3.png",
+            ], 
+            description: `
+                <p>Короткий лендинг для бренда техники (Сырая демо работа).</p>
+                <h4>Что было сделано:</h4>
+                <ul>
+                    <li>Создан премиальный дизайн в стиле Dark Minimalism.</li>
+                    <li>плавные анимации.</li>
+                    <li>Сверстана адаптивная сетка магазина (E-Commerce Grid).</li>
+                </ul>
+            `
         }
-    </script>
+    };
+
+    let currentProject = null;
+    let currentImageIndex = 0;
+
+    function openModal(projectId) {
+        currentProject = projects[projectId];
+        if (!currentProject) return;
+
+        currentImageIndex = 0;
+        
+        document.getElementById('modalTitle').textContent = currentProject.title;
+        document.getElementById('modalTech').textContent = currentProject.tech;
+        document.getElementById('modalDesc').innerHTML = currentProject.description;
+        
+        updateModalImage();
+
+        document.getElementById('projectModal').classList.add('active');
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeModal() {
+        document.getElementById('projectModal').classList.remove('active');
+        document.body.style.overflow = ''; 
+    }
+
+    document.getElementById('projectModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && document.getElementById('projectModal').classList.contains('active')) {
+            closeModal();
+        }
+        
+        if (document.getElementById('projectModal').classList.contains('active')) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        }
+    });
+
+    function updateModalImage() {
+        const imgElement = document.getElementById('modalImage');
+        
+        // Проверка на наличие картинок (для новых проектов)
+        if (!currentProject.images || currentProject.images.length === 0) {
+            imgElement.src = ""; // Убираем сломанную иконку
+            imgElement.style.display = 'none'; // Скрываем картинку
+        } else {
+            imgElement.style.display = 'block'; // Показываем картинку
+            imgElement.src = currentProject.images[currentImageIndex];
+            imgElement.alt = currentProject.title;
+        }
+        
+        
+        const navs = document.querySelectorAll('.gallery-nav');
+        if (!currentProject.images || currentProject.images.length <= 1) {
+            navs.forEach(nav => nav.style.display = 'none');
+        } else {
+            navs.forEach(nav => nav.style.display = 'flex');
+        }
+    }
+
+    function changeSlide(direction) {
+        if (!currentProject || !currentProject.images || currentProject.images.length <= 1) return;
+
+        currentImageIndex += direction;
+
+        if (currentImageIndex >= currentProject.images.length) {
+            currentImageIndex = 0;
+        } else if (currentImageIndex < 0) {
+            currentImageIndex = currentProject.images.length - 1;
+        }
+
+        updateModalImage();
+    }
+</script>
 </body>
 </html>
