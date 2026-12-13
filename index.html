@@ -1280,11 +1280,11 @@
             <div class="portfolio-item glass-panel reveal" onclick="openModal('project5')">
                 <div class="image-slot">
                     <span style="position: absolute; z-index: 1; color: #555;"></span>
-                    <img src="images/AS1.png" alt="AURA SOUND" onerror="this.style.display='none'">
+                    <img src="images/Net1.png" alt="NEKNET Site" onerror="this.style.display='none'">
                 </div>
                 <div class="item-info">
-                    <h3>AURA SOUND</h3>
-                    <p>CSS / JavaScript</p>
+                    <h3>NEKNET Site</h3>
+                    <p>CSS3 / JavaScript (ES6+) </p>
                 </div>
             </div>
         </div>
@@ -1509,7 +1509,7 @@
         /* ==========================================
            ЛОГИКА ПОРТФОЛИО (МОДАЛЬНОЕ ОКНО)
         ========================================== */
-        const projects = {
+                const projects = {
             'aura': {
                 title: "AURA E-Commerce",
                 tech: "React / Node.js / Stripe API",
@@ -1576,7 +1576,7 @@
                     </ul>
                 `
             },
-            'project4': {
+            'project4': { // <--- ИЗМЕНЕНО ЗДЕСЬ
                 title: "The Eastern Escape",
                 tech: "Next.js / Tailwind",
                 images: ["images/asia1.png", "images/asia2.png", "images/asia3.png", "images/asia4.png", "images/asia5.png", "images/asia6.png", "images/asia7.png", "images/asia8.png"], 
@@ -1591,17 +1591,17 @@
                     </ul>
                 `
             },
-            'project5': {
-                title: "Project Beta",
-                tech: "CSS / JavaScript",
-                images: ["images/AS1.png", "images/AS2.png", "images/AS3.png"], 
+            'project5': { // <--- ИЗМЕНЕНО ЗДЕСЬ
+                title: "NEKNET Site",
+                tech: "CSS3 / JavaScript (ES6+)",
+                images: ["images/Net1.png", "images/Net2.png", "images/Net3.png", "images/Net4.png", "images/Net5.png"], 
                 description: `
-                    <p>Короткий лендинг для бренда техники (Сырая демо работа).</p>
+                    <p>Короткий лендинг для презентации соцсети.</p>
                     <h4>Что было сделано:</h4>
                     <ul>
-                        <li>Создан премиальный дизайн в стиле Dark Minimalism.</li>
-                        <li>плавные анимации.</li>
-                        <li>Сверстана адаптивная сетка магазина (E-Commerce Grid).</li>
+                        <li>Создан премиальный дизайн в стиле "Dark Cyberpunk".</li>
+                        <li>Реализована интерактивная карусель (Showcase).</li>
+                        <li>Спроектирована структура для презентации продукта.</li>
                     </ul>
                 `
             }
