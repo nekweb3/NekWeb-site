@@ -3,13 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>NekWeb | Digital Engineering</title>
-    <link rel="icon" type="logo-img" href="images/logo.jpg">
+    <meta name="description" content="Разработка премиальных сайтов и веб-приложений на React, Node.js. Прямой контакт с разработчиком, прозрачные цены и современный дизайн.">
+    <meta name="keywords" content="создание сайтов, веб-разработка, лендинг, интернет-магазин, React, Node.js, NekWeb, заказать сайт">
+    <meta name="author" content="NekWeb">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NekWeb | Digital Engineering">
+    <meta property="og:description" content="Создаем цифровые шедевры. Разработка на React и Node.js. Без посредников.">
+    <meta property="og:url" content="https://rainsw3pt.github.io/NekWeb-demo/">
+
+    <link rel="icon" type="image/png" href="images/logo.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
     <style>
-        
+        /* ==========================================
+           ПЕРЕМЕННЫЕ И БАЗА
+        ========================================== */
         :root {
             --bg-color: #050505;
             --text-color: #e0e0e0;
@@ -18,9 +32,9 @@
             --glass-blur: 15px;
             --metal-gradient: linear-gradient(to right, #888 0%, #fff 50%, #888 100%);
             --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1); /* Быстрая кривая для появления */
         }
 
-        
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html { scroll-behavior: smooth; }
@@ -41,21 +55,9 @@
             border-radius: 4px;
         }
 
-        
-        .cursor-glow {
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            transition: opacity 0.4s ease;
-            will-change: left, top;
-        }
-
-        
+        /* ==========================================
+           НАВИГАЦИЯ
+        ========================================== */
         .navbar {
             position: fixed;
             top: 0;
@@ -64,12 +66,13 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 50px;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            background: rgba(5, 5, 5, 0.7);
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            background: rgba(5, 5, 5, 0.6);
             border-bottom: 1px solid rgba(255,255,255,0.05);
             animation: slideDown 0.8s var(--ease-smooth) both;
+            transition: padding 0.4s var(--ease-smooth), background 0.4s var(--ease-smooth);
         }
 
         @keyframes slideDown {
@@ -122,12 +125,13 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             position: relative;
+            padding: 5px 0;
         }
 
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
             height: 1px;
@@ -151,7 +155,9 @@
             border-color: #fff;
         }
 
-        
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
         .hero {
             height: 100vh;
             min-height: 600px;
@@ -298,7 +304,9 @@
             background: rgba(255,255,255,0.05);
         }
 
-        
+        /* ==========================================
+           СЕКЦИИ И БАЗОВАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ
+        ========================================== */
         .section {
             padding: 100px 10%;
             position: relative;
@@ -320,17 +328,22 @@
             font-size: 1.1rem;
         }
 
+        /* Единая, стандартная и плавная анимация появления без задержек */
         .reveal {
             opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
         }
+        
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        
+        /* ==========================================
+           УСЛУГИ
+        ========================================== */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -341,7 +354,7 @@
             padding: 40px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.4s var(--ease-smooth), border-color 0.4s;
+            transition: transform 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
             will-change: transform;
             display: flex;
             flex-direction: column;
@@ -349,8 +362,9 @@
         }
 
         .service-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         .service-card::before {
@@ -396,7 +410,9 @@
             color: #fff;
         }
 
-        
+        /* ==========================================
+           ПРАЙС
+        ========================================== */
         .pricing-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -410,13 +426,14 @@
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            transition: transform 0.4s var(--ease-smooth), border-color 0.4s, box-shadow 0.4s;
+            transition: transform 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+            will-change: transform;
         }
 
         .pricing-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255,255,255,0.3);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         .pricing-card.popular {
@@ -501,7 +518,9 @@
             border-color: #fff;
         }
 
-        
+        /* ==========================================
+           КВИЗ
+        ========================================== */
         .quiz-section {
             padding: 100px 10%;
             position: relative;
@@ -715,17 +734,23 @@
             display: inline-block;
         }
 
-        
+        /* ==========================================
+           ПОРТФОЛИО
+        ========================================== */
         .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); 
-    gap: 40px;
-       }
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 40px;
+        }
 
         .portfolio-item {
             padding: 20px;
-            transition: all 0.3s var(--ease-smooth);
+            transition: all 0.2s ease-out;
             cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
         }
 
         .portfolio-item:hover .image-slot {
@@ -755,7 +780,7 @@
             object-fit: cover;
             position: absolute;
             top: 0; left: 0;
-            transition: transform 0.6s var(--ease-smooth);
+            transition: transform 0.4s var(--ease-smooth);
         }
 
         .portfolio-item:hover .image-slot img {
@@ -775,7 +800,9 @@
             font-size: 0.85rem;
         }
 
-        
+        /* ==========================================
+           МОДАЛЬНОЕ ОКНО
+        ========================================== */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -811,14 +838,13 @@
             display: flex;
             flex-direction: column;
             transform: scale(0.95);
-            transition: transform 0.4s var(--ease-smooth);
+            transition: transform 0.3s var(--ease-fast);
         }
 
         .modal-overlay.active .modal-content {
             transform: scale(1);
         }
 
-        
         .modal-content::-webkit-scrollbar { width: 6px; }
         .modal-content::-webkit-scrollbar-track { background: transparent; }
         .modal-content::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
@@ -845,7 +871,6 @@
             color: #000;
         }
 
-        
         .modal-gallery {
             width: 100%;
             height: 500px;
@@ -926,7 +951,9 @@
             color: #aaa;
         }
 
-       
+        /* ==========================================
+           ПОДВАЛ
+        ========================================== */
         .footer {
             padding: 100px 20px;
             display: flex;
@@ -973,7 +1000,9 @@
             opacity: 0.5;
         }
 
-        
+        /* ==========================================
+           GLASSMORPHISM
+        ========================================== */
         .glass-panel {
             background: var(--glass-bg);
             backdrop-filter: blur(var(--glass-blur));
@@ -982,7 +1011,9 @@
             border-radius: 12px;
         }
 
-        
+        /* ==========================================
+           АДАПТИВ
+        ========================================== */
         @media (max-width: 1024px) {
             .services-grid, .pricing-grid { grid-template-columns: 1fr; }
             .portfolio-grid { grid-template-columns: 1fr; }
@@ -1018,16 +1049,16 @@
 
     <div class="cursor-glow" id="cursorGlow"></div>
 
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <a href="#hero" class="logo-link">
-            <img src="logo.png" alt="NekWeb Logo" class="logo-img" onerror="this.style.display='none'">
+            <img src="images/logo.jpg" alt="NekWeb Logo" class="logo-img" onerror="this.style.display='none'">
             <span class="logo-text">NekWeb</span>
         </a>
         
         <ul class="nav-links">
-            <li><a href="#services">Услуги</a></li>
-            <li><a href="#pricing">Прайс</a></li>
-            <li><a href="#portfolio">Работы</a></li>
+            <li><a href="#services" class="nav-link">Услуги</a></li>
+            <li><a href="#pricing" class="nav-link">Прайс</a></li>
+            <li><a href="#portfolio" class="nav-link">Работы</a></li>
             <li><a href="#contact" class="btn-contact">Связаться</a></li>
         </ul>
     </nav>
@@ -1048,25 +1079,25 @@
         </div>
     </header>
 
-   
+    <!-- Услуги -->
     <section id="services" class="section">
         <h2 class="section-title reveal">Что я <span class="metal-text">делаю</span></h2>
         <div class="services-grid">
-            <div class="service-card glass-panel reveal" style="transition-delay: 0.1s;">
+            <div class="service-card glass-panel reveal">
                 <h3>Frontend</h3>
                 <p>React, Next.js, TypeScript. Создаем интерфейсы, которые работают молниеносно и выглядят премиально.</p>
                 <div class="tech-tags">
                     <span>React</span><span>JS</span><span>CSS3</span>
                 </div>
             </div>
-            <div class="service-card glass-panel accent-card reveal" style="transition-delay: 0.2s;">
+            <div class="service-card glass-panel accent-card reveal">
                 <h3>Backend</h3>
                 <p>Node.js, Express, PostgreSQL. Надежная архитектура, базы данных и API под капотом вашего проекта.</p>
                 <div class="tech-tags">
                     <span>Node.js</span><span>MongoDB</span><span>API</span>
                 </div>
             </div>
-            <div class="service-card glass-panel reveal" style="transition-delay: 0.3s;">
+            <div class="service-card glass-panel reveal">
                 <h3>UI/UX Design</h3>
                 <p>Не просто красиво. Мы проектируем опыт пользователя так, чтобы конверсия росла, а бренд запоминался.</p>
                 <div class="tech-tags">
@@ -1076,14 +1107,13 @@
         </div>
     </section>
 
-    
+    <!-- Прайс -->
     <section id="pricing" class="section">
         <h2 class="section-title reveal">Прозрачный <span class="metal-text">прайс</span></h2>
-        <p class="section-subtitle reveal" style="transition-delay: 0.1s;">Работаю один. Вы платите за качество и скорость, а не за офис и менеджеров.</p>
+        <p class="section-subtitle reveal">Работаю один. Вы платите за качество и скорость, а не за офис и менеджеров.</p>
         
         <div class="pricing-grid">
-            
-            <div class="pricing-card glass-panel reveal" style="transition-delay: 0.2s;">
+            <div class="pricing-card glass-panel reveal">
                 <div>
                     <h3>Лендинг</h3>
                     <p class="pricing-desc">Продающая страница для вашего продукта или услуги. Отличный старт.</p>
@@ -1098,8 +1128,7 @@
                 <a href="#contact" class="btn-secondary">Заказать</a>
             </div>
 
-           
-            <div class="pricing-card glass-panel popular reveal" style="transition-delay: 0.3s;">
+            <div class="pricing-card glass-panel popular reveal">
                 <div class="popular-badge">Хит заказов</div>
                 <div>
                     <h3>Сложный лендинг</h3>
@@ -1115,8 +1144,7 @@
                 <a href="#contact" class="btn-secondary">Заказать</a>
             </div>
 
-            
-            <div class="pricing-card glass-panel reveal" style="transition-delay: 0.4s;">
+            <div class="pricing-card glass-panel reveal">
                 <div>
                     <h3>Интернет-магазин</h3>
                     <p class="pricing-desc">Полноценная e-commerce платформа (фуллстек, как проект AURA).</p>
@@ -1133,18 +1161,16 @@
         </div>
     </section>
 
-    
+    <!-- Квиз -->
     <section id="quiz" class="quiz-section">
         <div class="quiz-container reveal">
             <div class="quiz-header">
                 <h3 class="metal-text">Не знаете, что выбрать?</h3>
                 <p>Пройдите короткий тест, и я подскажу оптимальное решение.</p>
             </div>
-
             <div class="quiz-progress">
                 <div class="quiz-progress-bar" id="quizProgressBar"></div>
             </div>
-
             
             <div class="quiz-step active" id="step-1">
                 <h4>1. Какая у вас цель?</h4>
@@ -1158,7 +1184,6 @@
                 </div>
             </div>
 
-            
             <div class="quiz-step" id="step-2">
                 <h4>2. Насколько срочно нужен проект?</h4>
                 <div class="quiz-options">
@@ -1172,7 +1197,6 @@
                 </div>
             </div>
 
-            
             <div class="quiz-step" id="step-3">
                 <h4>3. Есть ли у вас готовый дизайн или текст?</h4>
                 <div class="quiz-options">
@@ -1186,7 +1210,6 @@
                 </div>
             </div>
 
-            
             <div class="quiz-result" id="quizResult">
                 <h4>Ваш идеальный вариант:</h4>
                 <p id="resultTitle" style="font-family: 'Cinzel', serif; font-size: 1.8rem; color: #fff; margin-bottom: 10px;">Лендинг</p>
@@ -1197,14 +1220,12 @@
         </div>
     </section>
 
-    
-       
+    <!-- Портфолио -->
     <section id="portfolio" class="section">
         <h2 class="section-title reveal">Мои <span class="metal-text">работы</span></h2>
         
         <div class="portfolio-grid">
-            
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.1s;" onclick="openModal('aura')">
+            <div class="portfolio-item glass-panel reveal" onclick="openModal('aura')">
                 <div class="image-slot">
                     <img src="images/1.png" alt="AURA">
                 </div>
@@ -1214,8 +1235,7 @@
                 </div>
             </div>
 
-           
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.2s;" onclick="openModal('yasno')">
+            <div class="portfolio-item glass-panel reveal" onclick="openModal('yasno')">
                 <div class="image-slot">
                     <img src="images/S1.png" alt="Ясно">
                 </div>
@@ -1225,8 +1245,7 @@
                 </div>
             </div>
 
-            
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.3s;" onclick="openModal('rift')">
+            <div class="portfolio-item glass-panel reveal" onclick="openModal('rift')">
                 <div class="image-slot">
                     <img src="images/RIFT1.png" alt="RIFT SHOP">
                 </div>
@@ -1236,10 +1255,8 @@
                 </div>
             </div>
 
-           
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.4s;" onclick="openModal('neknet')">
+            <div class="portfolio-item glass-panel reveal" onclick="openModal('neknet')">
                 <div class="image-slot">
-                    
                     <span style="position: absolute; z-index: 1; color: #555;"></span>
                     <img src="images/NEK1.png" alt="NEKNET" onerror="this.style.display='none'">
                 </div>
@@ -1249,20 +1266,18 @@
                 </div>
             </div>
 
-            
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.5s;" onclick="openModal('project4')">
+            <div class="portfolio-item glass-panel reveal" onclick="openModal('project4')">
                 <div class="image-slot">
                     <span style="position: absolute; z-index: 1; color: #555;"></span>
-                   <img src="images/Л1.png" alt="Logistic Glass" onerror="this.style.display='none'">
+                   <img src="images/asia1.png" alt="Logistic Glass" onerror="this.style.display='none'">
                 </div>
                 <div class="item-info">
-                    <h3>Logistic Glass</h3>
+                    <h3>The Eastern Escape</h3>
                     <p>Next.js / Tailwind</p>
                 </div>
             </div>
 
-            
-            <div class="portfolio-item glass-panel reveal" style="transition-delay: 0.6s;" onclick="openModal('project5')">
+            <div class="portfolio-item glass-panel reveal" onclick="openModal('project5')">
                 <div class="image-slot">
                     <span style="position: absolute; z-index: 1; color: #555;"></span>
                     <img src="images/AS1.png" alt="AURA SOUND" onerror="this.style.display='none'">
@@ -1275,435 +1290,395 @@
         </div>
     </section>
 
-    
+    <!-- Подвал -->
     <footer id="contact" class="footer">
-    <div class="footer-content glass-panel reveal">
-        <h2 class="metal-text">Готовы к старту?</h2>
-        <p>Напишите мне напрямую, обсудим ваш проект и сроки. Я всегда на связи.</p>
-        
-        <a href="https://t.me/Epepqjd" target="_blank" rel="noopener noreferrer" class="btn-primary">Написать мне</a>
-        
-        <div class="footer-links">
-            <a href="https://t.me/NekWebChannel" target="_blank" rel="noopener noreferrer">Telegram</a>
-            <a href="https://github.com/rainsw3pt" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.tiktok.com/@nekweb0" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <div class="footer-content glass-panel reveal">
+            <h2 class="metal-text">Готовы к старту?</h2>
+            <p>Напишите мне напрямую, обсудим ваш проект и сроки. Я всегда на связи.</p>
+            
+            <a href="https://t.me/Epepqjd" target="_blank" rel="noopener noreferrer" class="btn-primary">Написать мне</a>
+            
+            <div class="footer-links">
+                <a href="https://t.me/NekWebChannel" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://github.com/rainsw3pt" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.tiktok.com/@nekweb0" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+            
+            <p class="copyright">&copy; 2026 NekWeb · Solo Developer. All rights reserved. <br> nekweb123@inbox.ru</p>
         </div>
-        
-        <p class="copyright">&copy; 2026 NekWeb · Solo Developer. All rights reserved. <br> nekweb123@inbox.ru</p>
-    </div>
-</footer>
+    </footer>
 
-    
+    <!-- Модальное окно -->
     <div class="modal-overlay" id="projectModal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal()">&times;</button>
-            
             <div class="modal-gallery">
-                
                 <img src="" alt="Project Image" id="modalImage">
                 <button class="gallery-nav gallery-prev" onclick="changeSlide(-1)">&#10094;</button>
                 <button class="gallery-nav gallery-next" onclick="changeSlide(1)">&#10095;</button>
             </div>
-            
             <div class="modal-info">
                 <h2 id="modalTitle">Название проекта</h2>
                 <div class="modal-tech" id="modalTech">Стек технологий</div>
-                
-                <div class="modal-desc" id="modalDesc">
-                    
-                </div>
+                <div class="modal-desc" id="modalDesc"></div>
             </div>
         </div>
     </div>
 
-   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
 
-       
-        const cursorGlow = document.getElementById('cursorGlow');
-        if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
-            let mouseX = 0, mouseY = 0;
-            let currentX = 0, currentY = 0;
-            const ease = 0.15;
+            /* 1. Свечение курсора */
+            const cursorGlow = document.getElementById('cursorGlow');
+            if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+                let mouseX = 0, mouseY = 0;
+                let currentX = 0, currentY = 0;
+                const ease = 0.15;
 
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-            });
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
 
-            function animateCursor() {
-                currentX += (mouseX - currentX) * ease;
-                currentY += (mouseY - currentY) * ease;
-                cursorGlow.style.left = currentX + 'px';
-                cursorGlow.style.top = currentY + 'px';
-                requestAnimationFrame(animateCursor);
-            }
-            animateCursor();
-
-            document.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
-            document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
-        }
-
-       
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
+                function animateCursor() {
+                    currentX += (mouseX - currentX) * ease;
+                    currentY += (mouseY - currentY) * ease;
+                    cursorGlow.style.left = currentX + 'px';
+                    cursorGlow.style.top = currentY + 'px';
+                    requestAnimationFrame(animateCursor);
                 }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+                animateCursor();
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+                document.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
+                document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
+            }
 
-       
-        const hero = document.querySelector('.hero');
-        const orbs = document.querySelectorAll('.orb');
+            /* 2. Плавное появление при скролле (Синхронизировано для всех) */
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
-        if (hero && orbs.length && window.matchMedia('(pointer: fine)').matches) {
-            hero.addEventListener('mousemove', (e) => {
-                const x = (window.innerWidth / 2 - e.clientX) / 50;
-                const y = (window.innerHeight / 2 - e.clientY) / 50;
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-                orbs.forEach(orb => {
-                    const speed = parseFloat(orb.dataset.speed) || 0.03;
-                    orb.style.transform = `translate(${x * speed * 30}px, ${y * speed * 30}px)`;
+            /* 3. Параллакс сфер */
+            const hero = document.querySelector('.hero');
+            const orbs = document.querySelectorAll('.orb');
+
+            if (hero && orbs.length && window.matchMedia('(pointer: fine)').matches) {
+                hero.addEventListener('mousemove', (e) => {
+                    const x = (window.innerWidth / 2 - e.clientX) / 50;
+                    const y = (window.innerHeight / 2 - e.clientY) / 50;
+
+                    orbs.forEach(orb => {
+                        const speed = parseFloat(orb.dataset.speed) || 0.03;
+                        orb.style.transform = `translate(${x * speed * 30}px, ${y * speed * 30}px)`;
+                    });
+                });
+
+                hero.addEventListener('mouseleave', () => {
+                    orbs.forEach(orb => orb.style.transform = 'translate(0, 0)');
+                });
+            }
+
+            /* 4. Плавный скролл с учетом Navbar */
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (!target) return;
+
+                    e.preventDefault();
+                    if (targetId === '#hero') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
                 });
             });
 
-            hero.addEventListener('mouseleave', () => {
-                orbs.forEach(orb => orb.style.transform = 'translate(0, 0)');
-            });
-        }
-
-        
-        const navbarHeight = document.querySelector('.navbar').offsetHeight;
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const target = document.querySelector(targetId);
-                if (!target) return;
-
-                e.preventDefault();
-                if (targetId === '#hero') {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+            /* 5. Изменение Navbar при скролле */
+            const nav = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 100) {
+                    nav.style.background = 'rgba(5, 5, 5, 0.9)';
+                    nav.style.padding = '12px 50px';
                 } else {
-                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
-                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    nav.style.background = 'rgba(5, 5, 5, 0.6)';
+                    nav.style.padding = '20px 50px';
                 }
-            });
+            }, { passive: true });
+
         });
 
-        
-        const nav = document.querySelector('.navbar');
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            if (currentScroll > 100) {
-                nav.style.background = 'rgba(5, 5, 5, 0.9)';
-                nav.style.padding = '12px 50px';
-            } else {
-                nav.style.background = 'rgba(5, 5, 5, 0.7)';
-                nav.style.padding = '20px 50px';
+        /* ==========================================
+           ЛОГИКА КВИЗА
+        ========================================== */
+        let quizData = { 1: null, 2: null, 3: null };
+        const totalSteps = 3;
+        const progressBar = document.getElementById('quizProgressBar');
+
+        function updateProgress(step) {
+            const percent = ((step - 1) / totalSteps) * 100;
+            progressBar.style.width = percent + '%';
+        }
+
+        function selectOption(button, step) {
+            const options = button.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            button.classList.add('selected');
+            quizData[step] = button.getAttribute('data-value');
+            
+            const nextBtn = button.closest('.quiz-step').querySelector('.quiz-btn-next');
+            if (nextBtn) nextBtn.disabled = false;
+        }
+
+        function nextStep(currentStep) {
+            if (!quizData[currentStep]) return;
+
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            const nextStepEl = document.getElementById('step-' + (currentStep + 1));
+            if (nextStepEl) {
+                nextStepEl.classList.add('active');
+                updateProgress(currentStep + 1);
             }
-        }, { passive: true });
-
-    });
-
-    
-    let quizData = {
-        1: null,
-        2: null,
-        3: null
-    };
-
-    const totalSteps = 3;
-    const progressBar = document.getElementById('quizProgressBar');
-
-    function updateProgress(step) {
-        const percent = ((step - 1) / totalSteps) * 100;
-        progressBar.style.width = percent + '%';
-    }
-
-    function selectOption(button, step) {
-        const options = button.parentElement.querySelectorAll('.quiz-option');
-        options.forEach(opt => opt.classList.remove('selected'));
-        
-        button.classList.add('selected');
-        quizData[step] = button.getAttribute('data-value');
-        
-        const nextBtn = button.closest('.quiz-step').querySelector('.quiz-btn-next');
-        if (nextBtn) {
-            nextBtn.disabled = false;
-        }
-    }
-
-    function nextStep(currentStep) {
-        if (!quizData[currentStep]) return;
-
-        document.getElementById('step-' + currentStep).classList.remove('active');
-        const nextStepEl = document.getElementById('step-' + (currentStep + 1));
-        if (nextStepEl) {
-            nextStepEl.classList.add('active');
-            updateProgress(currentStep + 1);
-        }
-    }
-
-    function prevStep(currentStep) {
-        document.getElementById('step-' + currentStep).classList.remove('active');
-        const prevStepEl = document.getElementById('step-' + (currentStep - 1));
-        if (prevStepEl) {
-            prevStepEl.classList.add('active');
-            updateProgress(currentStep - 1);
-        }
-    }
-
-    function showResult() {
-        if (!quizData[3]) return;
-
-        document.getElementById('step-3').classList.remove('active');
-        progressBar.style.width = '100%';
-        
-        const resultTitle = document.getElementById('resultTitle');
-        const resultPrice = document.getElementById('resultPrice');
-        const resultDesc = document.getElementById('resultDesc');
-        const resultBtn = document.getElementById('resultBtn');
-
-        let title = "";
-        let price = "";
-        let desc = "";
-        let tgText = "";
-
-        if (quizData[1] === 'landing') {
-            title = "Простой лендинг";
-            price = "15 000 – 20 000 ₽";
-            desc = "Идеально для быстрой продажи одного продукта или услуги. Я сделаю его стильным и конверсионным.";
-            tgText = "Привет! Прошел квиз на NekWeb. Хочу простой лендинг. ";
-        } else if (quizData[1] === 'complex') {
-            title = "Сложный лендинг";
-            price = "25 000 – 35 000 ₽";
-            desc = "Квизы, калькуляторы и сложные формы — отличный способ вовлечь клиента и собрать заявки.";
-            tgText = "Привет! Прошел квиз на NekWeb. Хочу сложный лендинг. ";
-        } else if (quizData[1] === 'shop') {
-            title = "Интернет-магазин";
-            price = "40 000 – 60 000 ₽";
-            desc = "Полноценная e-commerce платформа. Каталог, корзина, оплата — всё под ключ.";
-            tgText = "Привет! Прошел квиз на NekWeb. Хочу интернет-магазин. ";
         }
 
-        if (quizData[2] === 'fast') tgText += "Сроки горят (нужно быстро). ";
-        if (quizData[3] === 'nothing') tgText += "Дизайн и тексты нужны под ключ.";
-
-        resultTitle.textContent = title;
-        resultPrice.textContent = price;
-        resultDesc.textContent = desc;
-        
-        const encodedText = encodeURIComponent(tgText);
-        resultBtn.href = `https://t.me/Epepqjd?text=${encodedText}`;
-
-        document.getElementById('quizResult').classList.add('active');
-    }
-
-    
-    const projects = {
-        'aura': {
-            title: "AURA E-Commerce",
-            tech: "React / Node.js / Stripe API",
-            images: [ 
-                "images/1.png", "images/3.png", "images/4.png", "images/5.png", "images/6.png",
-                "images/7.png", "images/8.png", "images/9.png", "images/10.png", "images/11.png",
-                "images/12.png", "images/13.png", "images/14.png", "images/15.png", "images/16.png"
-            ],
-            description: `
-                <p>Полноценная e-commerce платформа для премиального бренда техники.</p>
-                <h4>Что было сделано:</h4>
-                <ul>
-                    <li>Разработан кастомный дизайн с нуля в Figma и Canva.</li>
-                    <li>Написан фронтенд на React с использованием Redux для корзины.</li>
-                    <li>Создан бэкенд на Node.js (Express) с базой данных PostgreSQL.</li>
-                    <li>Настроена админ-панель для управления товарами.</li>
-                </ul>
-                <p><strong>Результат:</strong> Увеличение конверсии на 35% по сравнению со старым сайтом.</p>
-            `
-        },
-        'yasno': {
-            title: "Ясно — Corporate Website",
-            tech: "Next.js / Framer Motion",
-            images: [
-                "images/S1.png", "images/S2.png", "images/S3.png", "images/S4.png", "images/S5.png", "images/S6.png"
-            ],
-            description: `
-                <p>Корпоративный сайт для Стоматологии.</p>
-                <h4>Что было сделано:</h4>
-                <ul>
-                    <li>Создан премиальный дизайн в светлых тонах.</li>
-                    <li>Верстка на js с оптимизацией под SEO.</li>
-                    <li>Добавлены сложные анимации переходов на Framer Motion.</li>
-                    <li>Форма заявок на почту для сбора лидов.</li>
-                </ul>
-            `
-        },
-        'rift': {
-            title: "RIFT SHOP",
-            tech: "Next.js / Node.js / E-Commerce",
-            images: [
-                "images/RIFT1.png", "images/RIFT2.png", "images/RIFT3.png", "images/RIFT4.png", "images/RIFT5.png",
-                "images/RIFT6.png", "images/RIFT7.png", "images/RIFT8.png"
-            ],
-            description: `
-                <p>Стритвир-магазин с ограниченными дропами товаров.</p>
-                <h4>Что было сделано:</h4>
-                <ul>
-                    <li>Разработан агрессивный Бело-черный дизайн.</li>
-                    <li>Настроена высокая скорость загрузки страниц (Next.js SSG).</li>
-                    <li>Корзина которая не сбрасывается.</li>
-                </ul>
-            `         
-        },
-        'neknet': {
-            title: "NEKNET (In Development)",
-            tech: "React / Node.js / WebSockets",
-            images: [
-                
-                "images/NEK1.png", 
-                "images/NEK2.png", 
-                "images/NEK3.png", 
-                "images/NEK4.png", 
-                "images/NEK5.png"
-            ],
-            description: `
-                <p><strong>Внимание: Проект находится в активной разработке.</strong></p>
-                <p>Анонимная социальная сеть с акцентом на приватность и безопасность.</p>
-                <h4>Что уже сделано:</h4>
-                <ul>
-                    <li>Спроектирован премиальный темный интерфейс (UI/UX).</li>
-                    <li>Написана фронтенд-часть на React (Лента, Треды, Профиль).</li>
-                    <li>Внедрена система мультиязычности (RU/EN) и тарифные планы.</li>
-                </ul>
-                <h4>В планах:</h4>
-                <ul>
-                    <li>Создание серверной части на Node.js и базы данных.</li>
-                    <li>Система комментариев, лайков и репостов.</li>
-                    <li>Интеграция платежной системы.</li>
-                </ul>
-            `
-        },
-        'project4': {
-            title: "Logistic Glass",
-            tech: "Next.js / Tailwind",
-            images: [
-                "images/Л1.png",
-                "images/Л2.png", 
-                "images/Л3.png",
-                "images/Л4.png",
-            ], 
-            description: `
-                <p>Корпоративный лендинг для логистической компании.</p>
-                <h4>Что было сделано:</h4>
-                <ul>
-                    <li>Премиальный дизайн в стиле Glassmorphism.</li>
-                    <li>Удобная структура и понятный пользовательский путь.</li>
-                    <li>Адаптивная верстка и интерактивные элементы.</li>
-                </ul>
-            `
-        },
-        'project5': {
-            title: "Project Beta",
-            tech: "React Native / Firebase",
-            images: [
-                "images/AS1.png",
-                "images/AS2.png",
-                "images/AS3.png",
-            ], 
-            description: `
-                <p>Короткий лендинг для бренда техники (Сырая демо работа).</p>
-                <h4>Что было сделано:</h4>
-                <ul>
-                    <li>Создан премиальный дизайн в стиле Dark Minimalism.</li>
-                    <li>плавные анимации.</li>
-                    <li>Сверстана адаптивная сетка магазина (E-Commerce Grid).</li>
-                </ul>
-            `
+        function prevStep(currentStep) {
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            const prevStepEl = document.getElementById('step-' + (currentStep - 1));
+            if (prevStepEl) {
+                prevStepEl.classList.add('active');
+                updateProgress(currentStep - 1);
+            }
         }
-    };
 
-    let currentProject = null;
-    let currentImageIndex = 0;
+        function showResult() {
+            if (!quizData[3]) return;
 
-    function openModal(projectId) {
-        currentProject = projects[projectId];
-        if (!currentProject) return;
+            document.getElementById('step-3').classList.remove('active');
+            progressBar.style.width = '100%';
+            
+            const resultTitle = document.getElementById('resultTitle');
+            const resultPrice = document.getElementById('resultPrice');
+            const resultDesc = document.getElementById('resultDesc');
+            const resultBtn = document.getElementById('resultBtn');
 
-        currentImageIndex = 0;
-        
-        document.getElementById('modalTitle').textContent = currentProject.title;
-        document.getElementById('modalTech').textContent = currentProject.tech;
-        document.getElementById('modalDesc').innerHTML = currentProject.description;
-        
-        updateModalImage();
+            let title = "", price = "", desc = "", tgText = "";
 
-        document.getElementById('projectModal').classList.add('active');
-        document.body.style.overflow = 'hidden'; 
-    }
+            if (quizData[1] === 'landing') {
+                title = "Простой лендинг";
+                price = "15 000 – 20 000 ₽";
+                desc = "Идеально для быстрой продажи одного продукта или услуги. Я сделаю его стильным и конверсионным.";
+                tgText = "Привет! Прошел квиз на NekWeb. Хочу простой лендинг. ";
+            } else if (quizData[1] === 'complex') {
+                title = "Сложный лендинг";
+                price = "25 000 – 35 000 ₽";
+                desc = "Квизы, калькуляторы и сложные формы — отличный способ вовлечь клиента и собрать заявки.";
+                tgText = "Привет! Прошел квиз на NekWeb. Хочу сложный лендинг. ";
+            } else if (quizData[1] === 'shop') {
+                title = "Интернет-магазин";
+                price = "40 000 – 60 000 ₽";
+                desc = "Полноценная e-commerce платформа. Каталог, корзина, оплата — всё под ключ.";
+                tgText = "Привет! Прошел квиз на NekWeb. Хочу интернет-магазин. ";
+            }
 
-    function closeModal() {
-        document.getElementById('projectModal').classList.remove('active');
-        document.body.style.overflow = ''; 
-    }
+            if (quizData[2] === 'fast') tgText += "Сроки горят (нужно быстро). ";
+            if (quizData[3] === 'nothing') tgText += "Дизайн и тексты нужны под ключ.";
 
-    document.getElementById('projectModal').addEventListener('click', function(e) {
-        if (e.target === this) {
-            closeModal();
+            resultTitle.textContent = title;
+            resultPrice.textContent = price;
+            resultDesc.textContent = desc;
+            
+            const encodedText = encodeURIComponent(tgText);
+            resultBtn.href = `https://t.me/Epepqjd?text=${encodedText}`;
+
+            document.getElementById('quizResult').classList.add('active');
         }
-    });
 
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && document.getElementById('projectModal').classList.contains('active')) {
-            closeModal();
-        }
-        
-        if (document.getElementById('projectModal').classList.contains('active')) {
-            if (e.key === 'ArrowLeft') changeSlide(-1);
-            if (e.key === 'ArrowRight') changeSlide(1);
-        }
-    });
+        /* ==========================================
+           ЛОГИКА ПОРТФОЛИО (МОДАЛЬНОЕ ОКНО)
+        ========================================== */
+        const projects = {
+            'aura': {
+                title: "AURA E-Commerce",
+                tech: "React / Node.js / Stripe API",
+                images: ["images/1.png", "images/3.png", "images/4.png", "images/5.png", "images/6.png", "images/7.png", "images/8.png", "images/9.png", "images/10.png", "images/11.png", "images/12.png", "images/13.png", "images/14.png", "images/15.png", "images/16.png"],
+                description: `
+                    <p>Полноценная e-commerce платформа для премиального бренда техники.</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Разработан кастомный дизайн с нуля в Figma и Canva.</li>
+                        <li>Написан фронтенд на React с использованием Redux для корзины.</li>
+                        <li>Создан бэкенд на Node.js (Express) с базой данных PostgreSQL.</li>
+                        <li>Настроена админ-панель для управления товарами.</li>
+                    </ul>
+                    <p><strong>Результат:</strong> Увеличение конверсии на 35% по сравнению со старым сайтом.</p>
+                `
+            },
+            'yasno': {
+                title: "Ясно — Corporate Website",
+                tech: "Next.js / Framer Motion",
+                images: ["images/S1.png", "images/S2.png", "images/S3.png", "images/S4.png", "images/S5.png", "images/S6.png"],
+                description: `
+                    <p>Корпоративный сайт для Стоматологии.</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Создан премиальный дизайн в светлых тонах.</li>
+                        <li>Верстка на js с оптимизацией под SEO.</li>
+                        <li>Добавлены сложные анимации переходов на Framer Motion.</li>
+                        <li>Форма заявок на почту для сбора лидов.</li>
+                    </ul>
+                `
+            },
+            'rift': {
+                title: "RIFT SHOP",
+                tech: "Next.js / Node.js / E-Commerce",
+                images: ["images/RIFT1.png", "images/RIFT2.png", "images/RIFT3.png", "images/RIFT4.png", "images/RIFT5.png", "images/RIFT6.png", "images/RIFT7.png", "images/RIFT8.png"],
+                description: `
+                    <p>Стритвир-магазин с ограниченными дропами товаров.</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Разработан агрессивный Бело-черный дизайн.</li>
+                        <li>Настроена высокая скорость загрузки страниц (Next.js SSG).</li>
+                        <li>Корзина которая не сбрасывается.</li>
+                    </ul>
+                `         
+            },
+            'neknet': {
+                title: "NEKNET (In Development)",
+                tech: "React / Node.js / WebSockets",
+                images: ["images/NEK1.png", "images/NEK2.png", "images/NEK3.png", "images/NEK4.png", "images/NEK5.png"],
+                description: `
+                    <p><strong>Внимание: Проект находится в активной разработке.</strong></p>
+                    <p>Анонимная социальная сеть с акцентом на приватность и безопасность.</p>
+                    <h4>Что уже сделано:</h4>
+                    <ul>
+                        <li>Спроектирован премиальный темный интерфейс (UI/UX).</li>
+                        <li>Написана фронтенд-часть на React (Лента, Треды, Профиль).</li>
+                        <li>Внедрена система мультиязычности (RU/EN) и тарифные планы.</li>
+                    </ul>
+                    <h4>В планах:</h4>
+                    <ul>
+                        <li>Создание серверной части на Node.js и базы данных.</li>
+                        <li>Система комментариев, лайков и репостов.</li>
+                        <li>Интеграция платежной системы.</li>
+                    </ul>
+                `
+            },
+            'project4': {
+                title: "The Eastern Escape",
+                tech: "Next.js / Tailwind",
+                images: ["images/asia1.png", "images/asia2.png", "images/asia3.png", "images/asia4.png", "images/asia5.png", "images/asia6.png", "images/asia7.png", "images/asia8.png"], 
+                description: `
+                    <p>Корпоративный лендинг для логистической компании.</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Избавление от визуального шума и шаблонных паттернов.</li>
+                        <li>Типографическая иерархия в духе luxury.</li>
+                        <li>Кастомная графика вместо банальных цифр.</li>
+                        <li>Кинематографичная подача контента (Анимации).</li>
+                    </ul>
+                `
+            },
+            'project5': {
+                title: "Project Beta",
+                tech: "CSS / JavaScript",
+                images: ["images/AS1.png", "images/AS2.png", "images/AS3.png"], 
+                description: `
+                    <p>Короткий лендинг для бренда техники (Сырая демо работа).</p>
+                    <h4>Что было сделано:</h4>
+                    <ul>
+                        <li>Создан премиальный дизайн в стиле Dark Minimalism.</li>
+                        <li>плавные анимации.</li>
+                        <li>Сверстана адаптивная сетка магазина (E-Commerce Grid).</li>
+                    </ul>
+                `
+            }
+        };
 
-    function updateModalImage() {
-        const imgElement = document.getElementById('modalImage');
-        
-        // Проверка на наличие картинок (для новых проектов)
-        if (!currentProject.images || currentProject.images.length === 0) {
-            imgElement.src = ""; // Убираем сломанную иконку
-            imgElement.style.display = 'none'; // Скрываем картинку
-        } else {
-            imgElement.style.display = 'block'; // Показываем картинку
-            imgElement.src = currentProject.images[currentImageIndex];
-            imgElement.alt = currentProject.title;
-        }
-        
-        
-        const navs = document.querySelectorAll('.gallery-nav');
-        if (!currentProject.images || currentProject.images.length <= 1) {
-            navs.forEach(nav => nav.style.display = 'none');
-        } else {
-            navs.forEach(nav => nav.style.display = 'flex');
-        }
-    }
+        let currentProject = null;
+        let currentImageIndex = 0;
 
-    function changeSlide(direction) {
-        if (!currentProject || !currentProject.images || currentProject.images.length <= 1) return;
+        function openModal(projectId) {
+            currentProject = projects[projectId];
+            if (!currentProject) return;
 
-        currentImageIndex += direction;
-
-        if (currentImageIndex >= currentProject.images.length) {
             currentImageIndex = 0;
-        } else if (currentImageIndex < 0) {
-            currentImageIndex = currentProject.images.length - 1;
+            
+            document.getElementById('modalTitle').textContent = currentProject.title;
+            document.getElementById('modalTech').textContent = currentProject.tech;
+            document.getElementById('modalDesc').innerHTML = currentProject.description;
+            
+            updateModalImage();
+
+            document.getElementById('projectModal').classList.add('active');
+            document.body.style.overflow = 'hidden'; 
         }
 
-        updateModalImage();
-    }
-</script>
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = ''; 
+        }
+
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('projectModal').classList.contains('active')) {
+                closeModal();
+            }
+            
+            if (document.getElementById('projectModal').classList.contains('active')) {
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'ArrowRight') changeSlide(1);
+            }
+        });
+
+        function updateModalImage() {
+            const imgElement = document.getElementById('modalImage');
+            
+            if (!currentProject.images || currentProject.images.length === 0) {
+                imgElement.src = ""; 
+                imgElement.style.display = 'none'; 
+            } else {
+                imgElement.style.display = 'block'; 
+                imgElement.src = currentProject.images[currentImageIndex];
+                imgElement.alt = currentProject.title;
+            }
+            
+            const navs = document.querySelectorAll('.gallery-nav');
+            if (!currentProject.images || currentProject.images.length <= 1) {
+                navs.forEach(nav => nav.style.display = 'none');
+            } else {
+                navs.forEach(nav => nav.style.display = 'flex');
+            }
+        }
+
+        function changeSlide(direction) {
+            if (!currentProject || !currentProject.images || currentProject.images.length <= 1) return;
+
+            currentImageIndex += direction;
+
+            if (currentImageIndex >= currentProject.images.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = currentProject.images.length - 1;
+            }
+
+            updateModalImage();
+        }
+    </script>
 </body>
 </html>
