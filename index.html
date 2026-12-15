@@ -21,9 +21,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     
     <style>
-        /* ==========================================
-           ПЕРЕМЕННЫЕ И БАЗА
-        ========================================== */
         :root {
             --bg-color: #050505;
             --text-color: #e0e0e0;
@@ -32,7 +29,7 @@
             --glass-blur: 15px;
             --metal-gradient: linear-gradient(to right, #888 0%, #fff 50%, #888 100%);
             --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1); /* Быстрая кривая для появления */
+            --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -55,9 +52,7 @@
             border-radius: 4px;
         }
 
-        /* ==========================================
-           НАВИГАЦИЯ
-        ========================================== */
+        
         .navbar {
             position: fixed;
             top: 0;
@@ -155,9 +150,7 @@
             border-color: #fff;
         }
 
-        /* ==========================================
-           HERO SECTION
-        ========================================== */
+       
         .hero {
             height: 100vh;
             min-height: 600px;
@@ -280,6 +273,8 @@
             transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s;
             display: inline-block;
             cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
         }
 
         .btn-primary {
@@ -304,9 +299,7 @@
             background: rgba(255,255,255,0.05);
         }
 
-        /* ==========================================
-           СЕКЦИИ И БАЗОВАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ
-        ========================================== */
+        
         .section {
             padding: 100px 10%;
             position: relative;
@@ -328,7 +321,6 @@
             font-size: 1.1rem;
         }
 
-        /* Единая, стандартная и плавная анимация появления без задержек */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -341,9 +333,7 @@
             transform: translateY(0);
         }
 
-        /* ==========================================
-           УСЛУГИ
-        ========================================== */
+        
         .services-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -410,9 +400,7 @@
             color: #fff;
         }
 
-        /* ==========================================
-           ПРАЙС
-        ========================================== */
+       
         .pricing-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -510,6 +498,9 @@
             width: 100%;
             text-align: center;
             border-color: #444;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
         
         .pricing-card.popular .btn-secondary {
@@ -518,9 +509,7 @@
             border-color: #fff;
         }
 
-        /* ==========================================
-           КВИЗ
-        ========================================== */
+       
         .quiz-section {
             padding: 100px 10%;
             position: relative;
@@ -734,9 +723,7 @@
             display: inline-block;
         }
 
-        /* ==========================================
-           ПОРТФОЛИО
-        ========================================== */
+        
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr); 
@@ -800,9 +787,7 @@
             font-size: 0.85rem;
         }
 
-        /* ==========================================
-           МОДАЛЬНОЕ ОКНО
-        ========================================== */
+        
         .modal-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -951,9 +936,169 @@
             color: #aaa;
         }
 
-        /* ==========================================
-           ПОДВАЛ
-        ========================================== */
+        
+        .pricing-modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s;
+        }
+
+        .pricing-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pricing-modal-content {
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow-y: auto;
+            position: relative;
+            padding: 50px;
+            transform: scale(0.95);
+            transition: transform 0.3s var(--ease-fast);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        .pricing-modal-overlay.active .pricing-modal-content {
+            transform: scale(1);
+        }
+
+        .pricing-modal-content::-webkit-scrollbar { width: 6px; }
+        .pricing-modal-content::-webkit-scrollbar-track { background: transparent; }
+        .pricing-modal-content::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+
+        .pricing-modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .pricing-modal-close:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        
+        .pricing-modal-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .pricing-modal-price {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            color: #888;
+            margin-bottom: 25px;
+            display: block;
+            font-weight: 400;
+        }
+
+        .pricing-modal-desc {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .pricing-modal-desc h4 {
+            color: #fff;
+            margin: 25px 0 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .pricing-modal-desc ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .pricing-modal-desc li {
+            margin-bottom: 8px;
+            color: #aaa;
+        }
+
+        .pricing-modal-support {
+            margin-top: 25px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .pricing-modal-support strong {
+            color: #fff;
+        }
+
+        .pricing-modal-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-modal-actions .btn-primary,
+        .pricing-modal-actions .btn-secondary {
+            flex: 1;
+            text-align: center;
+            min-width: 160px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-modal-content {
+                padding: 30px 20px;
+            }
+            .pricing-modal-content h2 {
+                font-size: 1.5rem;
+            }
+            .pricing-modal-price {
+                font-size: 1.2rem;
+            }
+            .pricing-modal-actions {
+                flex-direction: column;
+            }
+        }
+
+       
         .footer {
             padding: 100px 20px;
             display: flex;
@@ -1000,9 +1145,7 @@
             opacity: 0.5;
         }
 
-        /* ==========================================
-           GLASSMORPHISM
-        ========================================== */
+        
         .glass-panel {
             background: var(--glass-bg);
             backdrop-filter: blur(var(--glass-blur));
@@ -1011,9 +1154,7 @@
             border-radius: 12px;
         }
 
-        /* ==========================================
-           АДАПТИВ
-        ========================================== */
+        
         @media (max-width: 1024px) {
             .services-grid, .pricing-grid { grid-template-columns: 1fr; }
             .portfolio-grid { grid-template-columns: 1fr; }
@@ -1079,7 +1220,7 @@
         </div>
     </header>
 
-    <!-- Услуги -->
+    
     <section id="services" class="section">
         <h2 class="section-title reveal">Что я <span class="metal-text">делаю</span></h2>
         <div class="services-grid">
@@ -1107,7 +1248,7 @@
         </div>
     </section>
 
-    <!-- Прайс -->
+    
     <section id="pricing" class="section">
         <h2 class="section-title reveal">Прозрачный <span class="metal-text">прайс</span></h2>
         <p class="section-subtitle reveal">Работаю один. Вы платите за качество и скорость, а не за офис и менеджеров.</p>
@@ -1123,9 +1264,13 @@
                         <li>Адаптив под все устройства</li>
                         <li>Быстрая загрузка</li>
                         <li>Базовая SEO-оптимизация</li>
+                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
                     </ul>
                 </div>
-                <a href="#contact" class="btn-secondary">Заказать</a>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="#contact" class="btn-secondary" style="flex: 1;">Заказать</a>
+                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('landing')">Подробнее</button>
+                </div>
             </div>
 
             <div class="pricing-card glass-panel popular reveal">
@@ -1139,9 +1284,13 @@
                         <li>Интерактивные калькуляторы</li>
                         <li>Многошаговые формы (квизы)</li>
                         <li>Настройка аналитики</li>
+                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
                     </ul>
                 </div>
-                <a href="#contact" class="btn-secondary">Заказать</a>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="#contact" class="btn-secondary" style="flex: 1;">Заказать</a>
+                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('complex')">Подробнее</button>
+                </div>
             </div>
 
             <div class="pricing-card glass-panel reveal">
@@ -1154,14 +1303,18 @@
                         <li>Онлайн-оплата (Stripe/ЮKassa)</li>
                         <li>Личный кабинет и админка</li>
                         <li>Backend на Node.js</li>
+                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
                     </ul>
                 </div>
-                <a href="#contact" class="btn-secondary">Заказать</a>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="#contact" class="btn-secondary" style="flex: 1;">Заказать</a>
+                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('shop')">Подробнее</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Квиз -->
+    
     <section id="quiz" class="quiz-section">
         <div class="quiz-container reveal">
             <div class="quiz-header">
@@ -1220,7 +1373,7 @@
         </div>
     </section>
 
-    <!-- Портфолио -->
+    
     <section id="portfolio" class="section">
         <h2 class="section-title reveal">Мои <span class="metal-text">работы</span></h2>
         
@@ -1290,7 +1443,7 @@
         </div>
     </section>
 
-    <!-- Подвал -->
+    
     <footer id="contact" class="footer">
         <div class="footer-content glass-panel reveal">
             <h2 class="metal-text">Готовы к старту?</h2>
@@ -1308,7 +1461,7 @@
         </div>
     </footer>
 
-    <!-- Модальное окно -->
+    
     <div class="modal-overlay" id="projectModal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -1325,10 +1478,28 @@
         </div>
     </div>
 
+    
+    <div class="pricing-modal-overlay" id="pricingModal">
+        <div class="pricing-modal-content">
+            <button class="pricing-modal-close" onclick="closePricingModal()">&times;</button>
+            <h2 id="pricingModalTitle">Название пакета</h2>
+            <span class="pricing-modal-price" id="pricingModalPrice">0 ₽</span>
+            <div class="pricing-modal-desc" id="pricingModalDesc"></div>
+            <div class="pricing-modal-support">
+                <span>Дополнительная услуга</span>
+                <strong>Поддержка сайта — 2 000 ₽/мес.</strong>
+            </div>
+            <div class="pricing-modal-actions">
+                <a href="#contact" class="btn-primary" onclick="closePricingModal()">Заказать</a>
+                <button class="btn-secondary" onclick="closePricingModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
-            /* 1. Свечение курсора */
+            
             const cursorGlow = document.getElementById('cursorGlow');
             if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
                 let mouseX = 0, mouseY = 0;
@@ -1353,7 +1524,7 @@
                 document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
             }
 
-            /* 2. Плавное появление при скролле (Синхронизировано для всех) */
+            
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1365,7 +1536,7 @@
 
             document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-            /* 3. Параллакс сфер */
+            
             const hero = document.querySelector('.hero');
             const orbs = document.querySelectorAll('.orb');
 
@@ -1385,7 +1556,7 @@
                 });
             }
 
-            /* 4. Плавный скролл с учетом Navbar */
+            
             const navbarHeight = document.querySelector('.navbar').offsetHeight;
 
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1405,7 +1576,7 @@
                 });
             });
 
-            /* 5. Изменение Navbar при скролле */
+            
             const nav = document.querySelector('.navbar');
             window.addEventListener('scroll', () => {
                 const currentScroll = window.pageYOffset;
@@ -1420,9 +1591,7 @@
 
         });
 
-        /* ==========================================
-           ЛОГИКА КВИЗА
-        ========================================== */
+       
         let quizData = { 1: null, 2: null, 3: null };
         const totalSteps = 3;
         const progressBar = document.getElementById('quizProgressBar');
@@ -1506,10 +1675,8 @@
             document.getElementById('quizResult').classList.add('active');
         }
 
-        /* ==========================================
-           ЛОГИКА ПОРТФОЛИО (МОДАЛЬНОЕ ОКНО)
-        ========================================== */
-                const projects = {
+       
+        const projects = {
             'aura': {
                 title: "AURA E-Commerce",
                 tech: "React / Node.js / Stripe API",
@@ -1576,7 +1743,7 @@
                     </ul>
                 `
             },
-            'project4': { // <--- ИЗМЕНЕНО ЗДЕСЬ
+            'project4': {
                 title: "The Eastern Escape",
                 tech: "Next.js / Tailwind",
                 images: ["images/asia1.png", "images/asia2.png", "images/asia3.png", "images/asia4.png", "images/asia5.png", "images/asia6.png", "images/asia7.png", "images/asia8.png"], 
@@ -1591,7 +1758,7 @@
                     </ul>
                 `
             },
-            'project5': { // <--- ИЗМЕНЕНО ЗДЕСЬ
+            'project5': {
                 title: "NEKNET Site",
                 tech: "CSS3 / JavaScript (ES6+)",
                 images: ["images/Net1.png", "images/Net2.png", "images/Net3.png", "images/Net4.png", "images/Net5.png"], 
@@ -1679,6 +1846,106 @@
 
             updateModalImage();
         }
+
+        
+        const pricingPackages = {
+            'landing': {
+                title: "Лендинг",
+                price: "15 000 – 20 000 ₽",
+                description: `
+                    <p>Продающая страница для вашего продукта или услуги. Отличный старт для бизнеса.</p>
+                    <h4>Что входит в пакет:</h4>
+                    <ul>
+                        <li>Современный дизайн (адаптив под все устройства)</li>
+                        <li>Быстрая загрузка и оптимизация</li>
+                        <li>Базовая SEO-оптимизация</li>
+                        <li>До 5 смысловых блоков (hero, преимущества, отзывы, CTA, контакты)</li>
+                        <li>Форма обратной связи</li>
+                    </ul>
+                    <h4>Примерные сроки:</h4>
+                    <ul>
+                        <li>2–3 рабочих дня</li>
+                    </ul>
+                    <h4>Дополнительно:</h4>
+                    <ul>
+                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                    </ul>
+                `
+            },
+            'complex': {
+                title: "Сложный лендинг",
+                price: "25 000 – 35 000 ₽",
+                description: `
+                    <p>Квизы, калькуляторы, сложные формы. Вовлекаем пользователя в процесс и собираем заявки.</p>
+                    <h4>Что входит в пакет:</h4>
+                    <ul>
+                        <li>Всё из простого лендинга</li>
+                        <li>Интерактивные калькуляторы</li>
+                        <li>Многошаговые формы (квизы)</li>
+                        <li>Настройка аналитики (Яндекс.Метрика / Google Analytics)</li>
+                        <li>До 8 смысловых блоков</li>
+                    </ul>
+                    <h4>Примерные сроки:</h4>
+                    <ul>
+                        <li>5–7 рабочих дней</li>
+                    </ul>
+                    <h4>Дополнительно:</h4>
+                    <ul>
+                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                    </ul>
+                `
+            },
+            'shop': {
+                title: "Интернет-магазин",
+                price: "40 000 – 60 000 ₽",
+                description: `
+                    <p>Полноценная e-commerce платформа (фуллстек, как проект AURA).</p>
+                    <h4>Что входит в пакет:</h4>
+                    <ul>
+                        <li>Каталог товаров и корзина</li>
+                        <li>Онлайн-оплата (Stripe / ЮKassa)</li>
+                        <li>Личный кабинет и админка</li>
+                        <li>Backend на Node.js</li>
+                        <li>Неограниченное количество блоков и страниц</li>
+                    </ul>
+                    <h4>Примерные сроки:</h4>
+                    <ul>
+                        <li>7–14 рабочий день</li>
+                    </ul>
+                    <h4>Дополнительно:</h4>
+                    <ul>
+                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                    </ul>
+                `
+            }
+        };
+
+        function openPricingModal(packageId) {
+            const pkg = pricingPackages[packageId];
+            if (!pkg) return;
+
+            document.getElementById('pricingModalTitle').textContent = pkg.title;
+            document.getElementById('pricingModalPrice').textContent = pkg.price;
+            document.getElementById('pricingModalDesc').innerHTML = pkg.description;
+
+            document.getElementById('pricingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePricingModal() {
+            document.getElementById('pricingModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('pricingModal').addEventListener('click', function(e) {
+            if (e.target === this) closePricingModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('pricingModal').classList.contains('active')) {
+                closePricingModal();
+            }
+        });
     </script>
 </body>
 </html>
