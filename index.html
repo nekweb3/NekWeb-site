@@ -52,7 +52,7 @@
             border-radius: 4px;
         }
 
-        
+       
         .navbar {
             position: fixed;
             top: 0;
@@ -148,6 +148,44 @@
             background: #fff;
             color: #000 !important;
             border-color: #fff;
+        }
+
+      
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 4px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: #777;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 6px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-smooth);
+            text-transform: uppercase;
+        }
+
+        .lang-btn:hover {
+            color: #fff;
+        }
+
+        .lang-btn.active {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
         }
 
        
@@ -723,7 +761,7 @@
             display: inline-block;
         }
 
-        
+      
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr); 
@@ -936,7 +974,7 @@
             color: #aaa;
         }
 
-        
+       
         .pricing-modal-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -1005,7 +1043,6 @@
             color: #000;
         }
 
-        
         .pricing-modal-content h2 {
             font-family: 'Cinzel', serif;
             font-size: 2.2rem;
@@ -1098,7 +1135,7 @@
             }
         }
 
-       
+      
         .footer {
             padding: 100px 20px;
             display: flex;
@@ -1154,7 +1191,7 @@
             border-radius: 12px;
         }
 
-        
+       
         @media (max-width: 1024px) {
             .services-grid, .pricing-grid { grid-template-columns: 1fr; }
             .portfolio-grid { grid-template-columns: 1fr; }
@@ -1183,6 +1220,7 @@
             .quiz-btn-next { margin-left: 0; width: 100%; }
             .quiz-btn-back { width: 100%; }
             .gallery-nav { width: 40px; height: 40px; font-size: 1rem; }
+            .lang-btn { padding: 5px 8px; font-size: 0.65rem; }
         }
     </style>
 </head>
@@ -1197,10 +1235,17 @@
         </a>
         
         <ul class="nav-links">
-            <li><a href="#services" class="nav-link">Услуги</a></li>
-            <li><a href="#pricing" class="nav-link">Прайс</a></li>
-            <li><a href="#portfolio" class="nav-link">Работы</a></li>
-            <li><a href="#contact" class="btn-contact">Связаться</a></li>
+            <li><a href="#services" class="nav-link" data-i18n="nav_services">Услуги</a></li>
+            <li><a href="#pricing" class="nav-link" data-i18n="nav_pricing">Прайс</a></li>
+            <li><a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Работы</a></li>
+            <li><a href="#contact" class="btn-contact" data-i18n="nav_contact">Связаться</a></li>
+            <li>
+                <div class="lang-switcher" aria-label="Language switcher">
+                    <button class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
+                </div>
+            </li>
         </ul>
     </nav>
 
@@ -1210,37 +1255,36 @@
             <div class="orb orb-2" data-speed="0.05"></div>
         </div>
         <div class="hero-content">
-            <div class="badge solo-badge">Solo Developer · Digital Engineering</div>
-            <h1 class="metal-text">Создаем цифровые<br>шедевры</h1>
-            <p class="subtitle">Разработка сайтов и веб-приложений на React, Node.js и современных технологиях. Прямой контакт с исполнителем, без посредников и бюрократии.</p>
+            <div class="badge solo-badge" data-i18n="hero_badge">Solo Developer · Digital Engineering</div>
+            <h1 class="metal-text" data-i18n="hero_title">Создаем цифровые<br>шедевры</h1>
+            <p class="subtitle" data-i18n="hero_subtitle">Разработка сайтов и веб-приложений на React, Node.js и современных технологиях. Прямой контакт с исполнителем, без посредников и бюрократии.</p>
             <div class="hero-actions">
-                <a href="#pricing" class="btn-primary">Узнать цены</a>
-                <a href="#portfolio" class="btn-secondary">Смотреть работы</a>
+                <a href="#pricing" class="btn-primary" data-i18n="hero_btn_pricing">Узнать цены</a>
+                <a href="#portfolio" class="btn-secondary" data-i18n="hero_btn_portfolio">Смотреть работы</a>
             </div>
         </div>
     </header>
 
-    
     <section id="services" class="section">
-        <h2 class="section-title reveal">Что я <span class="metal-text">делаю</span></h2>
+        <h2 class="section-title reveal" data-i18n="services_title">Что я <span class="metal-text">делаю</span></h2>
         <div class="services-grid">
             <div class="service-card glass-panel reveal">
-                <h3>Frontend</h3>
-                <p>React, Next.js, TypeScript. Создаем интерфейсы, которые работают молниеносно и выглядят премиально.</p>
+                <h3 data-i18n="service_frontend_title">Frontend</h3>
+                <p data-i18n="service_frontend_desc">React, Next.js, TypeScript. Создаем интерфейсы, которые работают молниеносно и выглядят премиально.</p>
                 <div class="tech-tags">
                     <span>React</span><span>JS</span><span>CSS3</span>
                 </div>
             </div>
             <div class="service-card glass-panel accent-card reveal">
-                <h3>Backend</h3>
-                <p>Node.js, Express, PostgreSQL. Надежная архитектура, базы данных и API под капотом вашего проекта.</p>
+                <h3 data-i18n="service_backend_title">Backend</h3>
+                <p data-i18n="service_backend_desc">Node.js, Express, PostgreSQL. Надежная архитектура, базы данных и API под капотом вашего проекта.</p>
                 <div class="tech-tags">
                     <span>Node.js</span><span>MongoDB</span><span>API</span>
                 </div>
             </div>
             <div class="service-card glass-panel reveal">
-                <h3>UI/UX Design</h3>
-                <p>Не просто красиво. Мы проектируем опыт пользователя так, чтобы конверсия росла, а бренд запоминался.</p>
+                <h3 data-i18n="service_design_title">UI/UX Design</h3>
+                <p data-i18n="service_design_desc">Не просто красиво. Мы проектируем опыт пользователя так, чтобы конверсия росла, а бренд запоминался.</p>
                 <div class="tech-tags">
                     <span>Figma</span><span>Motion</span><span>Design</span>
                 </div>
@@ -1248,134 +1292,133 @@
         </div>
     </section>
 
-    
     <section id="pricing" class="section">
-        <h2 class="section-title reveal">Прозрачный <span class="metal-text">прайс</span></h2>
-        <p class="section-subtitle reveal">Работаю один. Вы платите за качество и скорость, а не за офис и менеджеров.</p>
+        <h2 class="section-title reveal" data-i18n="pricing_title">Прозрачный <span class="metal-text">прайс</span></h2>
+        <p class="section-subtitle reveal" data-i18n="pricing_subtitle">Работаю один. Вы платите за качество и скорость, а не за офис и менеджеров.</p>
         
         <div class="pricing-grid">
             <div class="pricing-card glass-panel reveal">
                 <div>
-                    <h3>Лендинг</h3>
-                    <p class="pricing-desc">Продающая страница для вашего продукта или услуги. Отличный старт.</p>
-                    <div class="price">15 000 – 20 000 <span>₽</span></div>
+                    <h3 data-i18n="pricing_landing_title">Лендинг</h3>
+                    <p class="pricing-desc" data-i18n="pricing_landing_desc">Продающая страница для вашего продукта или услуги. Отличный старт.</p>
+                    <div class="price" data-i18n="price_landing">20 000 – 25 000 <span>₽</span></div>
                     <ul class="pricing-features">
-                        <li>Современный дизайн</li>
-                        <li>Адаптив под все устройства</li>
-                        <li>Быстрая загрузка</li>
-                        <li>Базовая SEO-оптимизация</li>
-                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                        <li data-i18n="pricing_landing_f1">Современный дизайн</li>
+                        <li data-i18n="pricing_landing_f2">Адаптив под все устройства</li>
+                        <li data-i18n="pricing_landing_f3">Быстрая загрузка</li>
+                        <li data-i18n="pricing_landing_f4">Базовая SEO-оптимизация</li>
+                        <li data-i18n="pricing_support">Поддержка сайта — 2 000 ₽/мес.</li>
                     </ul>
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="#contact" class="btn-secondary" style="flex: 1;">Заказать</a>
-                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('landing')">Подробнее</button>
+                    <a href="#contact" class="btn-secondary" style="flex: 1;" data-i18n="btn_order">Заказать</a>
+                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('landing')" data-i18n="btn_more">Подробнее</button>
                 </div>
             </div>
 
             <div class="pricing-card glass-panel popular reveal">
-                <div class="popular-badge">Хит заказов</div>
+                <div class="popular-badge" data-i18n="popular_badge">Хит заказов</div>
                 <div>
-                    <h3>Сложный лендинг</h3>
-                    <p class="pricing-desc">Квизы, калькуляторы, сложные формы. Вовлекаем пользователя в процесс.</p>
-                    <div class="price">25 000 – 35 000 <span>₽</span></div>
+                    <h3 data-i18n="pricing_complex_title">Сложный лендинг</h3>
+                    <p class="pricing-desc" data-i18n="pricing_complex_desc">Квизы, калькуляторы, сложные формы. Вовлекаем пользователя в процесс.</p>
+                    <div class="price" data-i18n="price_complex">30 000 – 35 000 <span>₽</span></div>
                     <ul class="pricing-features">
-                        <li>Всё из простого лендинга</li>
-                        <li>Интерактивные калькуляторы</li>
-                        <li>Многошаговые формы (квизы)</li>
-                        <li>Настройка аналитики</li>
-                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                        <li data-i18n="pricing_complex_f1">Всё из простого лендинга</li>
+                        <li data-i18n="pricing_complex_f2">Интерактивные калькуляторы</li>
+                        <li data-i18n="pricing_complex_f3">Многошаговые формы (квизы)</li>
+                        <li data-i18n="pricing_complex_f4">Настройка аналитики</li>
+                        <li data-i18n="pricing_support">Поддержка сайта — 2 000 ₽/мес.</li>
                     </ul>
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="#contact" class="btn-secondary" style="flex: 1;">Заказать</a>
-                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('complex')">Подробнее</button>
+                    <a href="#contact" class="btn-secondary" style="flex: 1;" data-i18n="btn_order">Заказать</a>
+                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('complex')" data-i18n="btn_more">Подробнее</button>
                 </div>
             </div>
 
             <div class="pricing-card glass-panel reveal">
                 <div>
-                    <h3>Интернет-магазин</h3>
-                    <p class="pricing-desc">Полноценная e-commerce платформа (фуллстек, как проект AURA).</p>
-                    <div class="price">40 000 – 60 000 <span>₽</span></div>
+                    <h3 data-i18n="pricing_shop_title">Интернет-магазин</h3>
+                    <p class="pricing-desc" data-i18n="pricing_shop_desc">Полноценная e-commerce платформа (фуллстек, как проект AURA).</p>
+                    <div class="price" data-i18n="price_shop">50 000 – 70 000 <span>₽</span></div>
                     <ul class="pricing-features">
-                        <li>Каталог товаров и корзина</li>
-                        <li>Онлайн-оплата (Stripe/ЮKassa)</li>
-                        <li>Личный кабинет и админка</li>
-                        <li>Backend на Node.js</li>
-                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                        <li data-i18n="pricing_shop_f1">Каталог товаров и корзина</li>
+                        <li data-i18n="pricing_shop_f2">Онлайн-оплата (Stripe/ЮKassa)</li>
+                        <li data-i18n="pricing_shop_f3">Личный кабинет и админка</li>
+                        <li data-i18n="pricing_shop_f4">Backend на Node.js</li>
+                        <li data-i18n="pricing_support">Поддержка сайта — 2 000 ₽/мес.</li>
                     </ul>
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="#contact" class="btn-secondary" style="flex: 1;">Заказать</a>
-                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('shop')">Подробнее</button>
+                    <a href="#contact" class="btn-secondary" style="flex: 1;" data-i18n="btn_order">Заказать</a>
+                    <button class="btn-secondary" style="flex: 1; cursor: pointer;" onclick="openPricingModal('shop')" data-i18n="btn_more">Подробнее</button>
                 </div>
             </div>
         </div>
     </section>
 
-    
+
     <section id="quiz" class="quiz-section">
         <div class="quiz-container reveal">
             <div class="quiz-header">
-                <h3 class="metal-text">Не знаете, что выбрать?</h3>
-                <p>Пройдите короткий тест, и я подскажу оптимальное решение.</p>
+                <h3 class="metal-text" data-i18n="quiz_title">Не знаете, что выбрать?</h3>
+                <p data-i18n="quiz_subtitle">Пройдите короткий тест, и я подскажу оптимальное решение.</p>
             </div>
             <div class="quiz-progress">
                 <div class="quiz-progress-bar" id="quizProgressBar"></div>
             </div>
             
             <div class="quiz-step active" id="step-1">
-                <h4>1. Какая у вас цель?</h4>
+                <h4 data-i18n="quiz_q1">1. Какая у вас цель?</h4>
                 <div class="quiz-options">
-                    <button class="quiz-option" data-value="landing" onclick="selectOption(this, 1)">Продать один товар или услугу</button>
-                    <button class="quiz-option" data-value="complex" onclick="selectOption(this, 1)">Собрать заявки через квиз/калькулятор</button>
-                    <button class="quiz-option" data-value="shop" onclick="selectOption(this, 1)">Запустить полноценный интернет-магазин</button>
+                    <button class="quiz-option" data-value="landing" onclick="selectOption(this, 1)" data-i18n="quiz_q1_a1">Продать один товар или услугу</button>
+                    <button class="quiz-option" data-value="complex" onclick="selectOption(this, 1)" data-i18n="quiz_q1_a2">Собрать заявки через квиз/калькулятор</button>
+                    <button class="quiz-option" data-value="shop" onclick="selectOption(this, 1)" data-i18n="quiz_q1_a3">Запустить полноценный интернет-магазин</button>
                 </div>
                 <div class="quiz-nav">
-                    <button class="quiz-btn-next" onclick="nextStep(1)" disabled>Далее</button>
+                    <button class="quiz-btn-next" onclick="nextStep(1)" disabled data-i18n="quiz_next">Далее</button>
                 </div>
             </div>
 
             <div class="quiz-step" id="step-2">
-                <h4>2. Насколько срочно нужен проект?</h4>
+                <h4 data-i18n="quiz_q2">2. Насколько срочно нужен проект?</h4>
                 <div class="quiz-options">
-                    <button class="quiz-option" data-value="fast" onclick="selectOption(this, 2)">Горит! Нужно в ближайшие 2 недели</button>
-                    <button class="quiz-option" data-value="normal" onclick="selectOption(this, 2)">Есть месяц, но без затягиваний</button>
-                    <button class="quiz-option" data-value="relax" onclick="selectOption(this, 2)">Время есть, главное — качество</button>
+                    <button class="quiz-option" data-value="fast" onclick="selectOption(this, 2)" data-i18n="quiz_q2_a1">Горит! Нужно в ближайшие 2 недели</button>
+                    <button class="quiz-option" data-value="normal" onclick="selectOption(this, 2)" data-i18n="quiz_q2_a2">Есть месяц, но без затягиваний</button>
+                    <button class="quiz-option" data-value="relax" onclick="selectOption(this, 2)" data-i18n="quiz_q2_a3">Время есть, главное — качество</button>
                 </div>
                 <div class="quiz-nav">
-                    <button class="quiz-btn-back" onclick="prevStep(2)">Назад</button>
-                    <button class="quiz-btn-next" onclick="nextStep(2)" disabled>Далее</button>
+                    <button class="quiz-btn-back" onclick="prevStep(2)" data-i18n="quiz_back">Назад</button>
+                    <button class="quiz-btn-next" onclick="nextStep(2)" disabled data-i18n="quiz_next">Далее</button>
                 </div>
             </div>
 
             <div class="quiz-step" id="step-3">
-                <h4>3. Есть ли у вас готовый дизайн или текст?</h4>
+                <h4 data-i18n="quiz_q3">3. Есть ли у вас готовый дизайн или текст?</h4>
                 <div class="quiz-options">
-                    <button class="quiz-option" data-value="have_all" onclick="selectOption(this, 3)">Да, всё готово (нужен только код)</button>
-                    <button class="quiz-option" data-value="have_some" onclick="selectOption(this, 3)">Есть наброски, нужна помощь</button>
-                    <button class="quiz-option" data-value="nothing" onclick="selectOption(this, 3)">Нет, нужен полный цикл под ключ</button>
+                    <button class="quiz-option" data-value="have_all" onclick="selectOption(this, 3)" data-i18n="quiz_q3_a1">Да, всё готово (нужен только код)</button>
+                    <button class="quiz-option" data-value="have_some" onclick="selectOption(this, 3)" data-i18n="quiz_q3_a2">Есть наброски, нужна помощь</button>
+                    <button class="quiz-option" data-value="nothing" onclick="selectOption(this, 3)" data-i18n="quiz_q3_a3">Нет, нужен полный цикл под ключ</button>
                 </div>
                 <div class="quiz-nav">
-                    <button class="quiz-btn-back" onclick="prevStep(3)">Назад</button>
-                    <button class="quiz-btn-next" onclick="showResult()" disabled>Узнать результат</button>
+                    <button class="quiz-btn-back" onclick="prevStep(3)" data-i18n="quiz_back">Назад</button>
+                    <button class="quiz-btn-next" onclick="showResult()" disabled data-i18n="quiz_result">Узнать результат</button>
                 </div>
             </div>
 
             <div class="quiz-result" id="quizResult">
-                <h4>Ваш идеальный вариант:</h4>
+                <h4 data-i18n="quiz_result_title">Ваш идеальный вариант:</h4>
                 <p id="resultTitle" style="font-family: 'Cinzel', serif; font-size: 1.8rem; color: #fff; margin-bottom: 10px;">Лендинг</p>
-                <span class="price-tag" id="resultPrice">15 000 – 20 000 ₽</span>
-                <p id="resultDesc">Отличный выбор для старта. Я свяжусь с вами, чтобы обсудить детали.</p>
-                <a href="https://t.me/Epepqjd" target="_blank" class="btn-primary" id="resultBtn">Обсудить проект в Telegram</a>
+                <span class="price-tag" id="resultPrice">20 000 – 25 000 ₽</span>
+                <p id="resultDesc" data-i18n="quiz_result_desc">Отличный выбор для старта. Я свяжусь с вами, чтобы обсудить детали.</p>
+                <a href="https://t.me/Epepqjd" target="_blank" class="btn-primary" id="resultBtn" data-i18n="quiz_result_btn">Обсудить проект в Telegram</a>
             </div>
         </div>
     </section>
 
-    
+ 
     <section id="portfolio" class="section">
-        <h2 class="section-title reveal">Мои <span class="metal-text">работы</span></h2>
+        <h2 class="section-title reveal" data-i18n="portfolio_title">Мои <span class="metal-text">работы</span></h2>
         
         <div class="portfolio-grid">
             <div class="portfolio-item glass-panel reveal" onclick="openModal('aura')">
@@ -1414,7 +1457,7 @@
                     <img src="images/NEEK1.png" alt="NEKNET" onerror="this.style.display='none'">
                 </div>
                 <div class="item-info">
-                    <h3>NEKNET (В разработке) <span style="font-size: 0.7rem; color: #ffd700; border: 1px solid #ffd700; padding: 2px 5px; border-radius: 4px; margin-left: 5px;">Soon</span></h3>
+                    <h3>NEKNET <span style="font-size: 0.7rem; color: #ffd700; border: 1px solid #ffd700; padding: 2px 5px; border-radius: 4px; margin-left: 5px;" data-i18n="soon_badge">В разработке</span></h3>
                     <p>React / Node.js / WebSockets</p>
                 </div>
             </div>
@@ -1443,17 +1486,17 @@
         </div>
     </section>
 
-    
+
     <footer id="contact" class="footer">
         <div class="footer-content glass-panel reveal">
-            <h2 class="metal-text">Готовы к старту?</h2>
-            <p>Напишите мне напрямую, обсудим ваш проект и сроки. Я всегда на связи.</p>
+            <h2 class="metal-text" data-i18n="footer_title">Готовы к старту?</h2>
+            <p data-i18n="footer_desc">Напишите мне напрямую, обсудим ваш проект и сроки. Я всегда на связи.</p>
             
-            <a href="https://t.me/Epepqjd" target="_blank" rel="noopener noreferrer" class="btn-primary">Написать мне</a>
+            <a href="https://t.me/Epepqjd" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="footer_btn">Написать мне</a>
             
             <div class="footer-links">
                 <a href="https://t.me/NekWebChannel" target="_blank" rel="noopener noreferrer">Telegram</a>
-                <a href="https://github.com/rainsw3pt" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://github.com/nekweb3" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://www.tiktok.com/@nekweb0" target="_blank" rel="noopener noreferrer">TikTok</a>
             </div>
             
@@ -1461,7 +1504,7 @@
         </div>
     </footer>
 
-    
+
     <div class="modal-overlay" id="projectModal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -1478,7 +1521,7 @@
         </div>
     </div>
 
-    
+   
     <div class="pricing-modal-overlay" id="pricingModal">
         <div class="pricing-modal-content">
             <button class="pricing-modal-close" onclick="closePricingModal()">&times;</button>
@@ -1486,112 +1529,802 @@
             <span class="pricing-modal-price" id="pricingModalPrice">0 ₽</span>
             <div class="pricing-modal-desc" id="pricingModalDesc"></div>
             <div class="pricing-modal-support">
-                <span>Дополнительная услуга</span>
-                <strong>Поддержка сайта — 2 000 ₽/мес.</strong>
+                <span data-i18n="modal_support_label">Дополнительная услуга</span>
+                <strong data-i18n="modal_support_value">Поддержка сайта — 2 000 ₽/мес.</strong>
             </div>
             <div class="pricing-modal-actions">
-                <a href="#contact" class="btn-primary" onclick="closePricingModal()">Заказать</a>
-                <button class="btn-secondary" onclick="closePricingModal()">Закрыть</button>
+                <a href="#contact" class="btn-primary" onclick="closePricingModal()" data-i18n="btn_order">Заказать</a>
+                <button class="btn-secondary" onclick="closePricingModal()" data-i18n="btn_close">Закрыть</button>
             </div>
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+    
+        const translations = {
+            ru: {
+                nav_services: "Услуги",
+                nav_pricing: "Прайс",
+                nav_portfolio: "Работы",
+                nav_contact: "Связаться",
 
-            
-            const cursorGlow = document.getElementById('cursorGlow');
-            if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
-                let mouseX = 0, mouseY = 0;
-                let currentX = 0, currentY = 0;
-                const ease = 0.15;
+                hero_badge: "Solo Developer · Digital Engineering",
+                hero_title: "Создаем цифровые<br>шедевры",
+                hero_subtitle: "Разработка сайтов и веб-приложений на React, Node.js и современных технологиях. Прямой контакт с исполнителем, без посредников и бюрократии.",
+                hero_btn_pricing: "Узнать цены",
+                hero_btn_portfolio: "Смотреть работы",
 
-                document.addEventListener('mousemove', (e) => {
-                    mouseX = e.clientX;
-                    mouseY = e.clientY;
-                });
+                services_title: "Что я <span class=\"metal-text\">делаю</span>",
+                service_frontend_title: "Frontend",
+                service_frontend_desc: "React, Next.js, TypeScript. Создаем интерфейсы, которые работают молниеносно и выглядят премиально.",
+                service_backend_title: "Backend",
+                service_backend_desc: "Node.js, Express, PostgreSQL. Надежная архитектура, базы данных и API под капотом вашего проекта.",
+                service_design_title: "UI/UX Design",
+                service_design_desc: "Не просто красиво. Мы проектируем опыт пользователя так, чтобы конверсия росла, а бренд запоминался.",
 
-                function animateCursor() {
-                    currentX += (mouseX - currentX) * ease;
-                    currentY += (mouseY - currentY) * ease;
-                    cursorGlow.style.left = currentX + 'px';
-                    cursorGlow.style.top = currentY + 'px';
-                    requestAnimationFrame(animateCursor);
+                pricing_title: "Прозрачный <span class=\"metal-text\">прайс</span>",
+                pricing_subtitle: "Работаю один. Вы платите за качество и скорость, а не за офис и менеджеров.",
+                popular_badge: "Хит заказов",
+                pricing_landing_title: "Лендинг",
+                pricing_landing_desc: "Продающая страница для вашего продукта или услуги. Отличный старт.",
+                pricing_landing_f1: "Современный дизайн",
+                pricing_landing_f2: "Адаптив под все устройства",
+                pricing_landing_f3: "Быстрая загрузка",
+                pricing_landing_f4: "Базовая SEO-оптимизация",
+                pricing_complex_title: "Сложный лендинг",
+                pricing_complex_desc: "Квизы, калькуляторы, сложные формы. Вовлекаем пользователя в процесс.",
+                pricing_complex_f1: "Всё из простого лендинга",
+                pricing_complex_f2: "Интерактивные калькуляторы",
+                pricing_complex_f3: "Многошаговые формы (квизы)",
+                pricing_complex_f4: "Настройка аналитики",
+                pricing_shop_title: "Интернет-магазин",
+                pricing_shop_desc: "Полноценная e-commerce платформа (фуллстек, как проект AURA).",
+                pricing_shop_f1: "Каталог товаров и корзина",
+                pricing_shop_f2: "Онлайн-оплата (Stripe/ЮKassa)",
+                pricing_shop_f3: "Личный кабинет и админка",
+                pricing_shop_f4: "Backend на Node.js",
+                pricing_support: "Поддержка сайта — 2 000 ₽/мес.",
+                price_landing: "20 000 – 25 000 <span>₽</span>",
+                price_complex: "30 000 – 35 000 <span>₽</span>",
+                price_shop: "50 000 – 70 000 <span>₽</span>",
+                btn_order: "Заказать",
+                btn_more: "Подробнее",
+                btn_close: "Закрыть",
+
+                quiz_title: "Не знаете, что выбрать?",
+                quiz_subtitle: "Пройдите короткий тест, и я подскажу оптимальное решение.",
+                quiz_q1: "1. Какая у вас цель?",
+                quiz_q1_a1: "Продать один товар или услугу",
+                quiz_q1_a2: "Собрать заявки через квиз/калькулятор",
+                quiz_q1_a3: "Запустить полноценный интернет-магазин",
+                quiz_q2: "2. Насколько срочно нужен проект?",
+                quiz_q2_a1: "Горит! Нужно в ближайшие 2 недели",
+                quiz_q2_a2: "Есть месяц, но без затягиваний",
+                quiz_q2_a3: "Время есть, главное — качество",
+                quiz_q3: "3. Есть ли у вас готовый дизайн или текст?",
+                quiz_q3_a1: "Да, всё готово (нужен только код)",
+                quiz_q3_a2: "Есть наброски, нужна помощь",
+                quiz_q3_a3: "Нет, нужен полный цикл под ключ",
+                quiz_next: "Далее",
+                quiz_back: "Назад",
+                quiz_result: "Узнать результат",
+                quiz_result_title: "Ваш идеальный вариант:",
+                quiz_result_desc: "Отличный выбор для старта. Я свяжусь с вами, чтобы обсудить детали.",
+                quiz_result_btn: "Обсудить проект в Telegram",
+
+                portfolio_title: "Мои <span class=\"metal-text\">работы</span>",
+                soon_badge: "В разработке",
+
+                footer_title: "Готовы к старту?",
+                footer_desc: "Напишите мне напрямую, обсудим ваш проект и сроки. Я всегда на связи.",
+                footer_btn: "Написать мне",
+
+                modal_support_label: "Дополнительная услуга",
+                modal_support_value: "Поддержка сайта — 2 000 ₽/мес."
+            },
+            en: {
+                nav_services: "Services",
+                nav_pricing: "Pricing",
+                nav_portfolio: "Work",
+                nav_contact: "Contact",
+
+                hero_badge: "Solo Developer · Digital Engineering",
+                hero_title: "We craft digital<br>masterpieces",
+                hero_subtitle: "Websites and web apps built with React, Node.js and modern tech. Direct contact with the developer — no middlemen, no bureaucracy.",
+                hero_btn_pricing: "See pricing",
+                hero_btn_portfolio: "View work",
+
+                services_title: "What I <span class=\"metal-text\">do</span>",
+                service_frontend_title: "Frontend",
+                service_frontend_desc: "React, Next.js, TypeScript. Interfaces that load instantly and look premium.",
+                service_backend_title: "Backend",
+                service_backend_desc: "Node.js, Express, PostgreSQL. Reliable architecture, databases and APIs under the hood.",
+                service_design_title: "UI/UX Design",
+                service_design_desc: "More than just pretty. We design user experience that boosts conversion and builds brand recall.",
+
+                pricing_title: "Transparent <span class=\"metal-text\">pricing</span>",
+                pricing_subtitle: "I work solo. You pay for quality and speed, not for an office and managers.",
+                popular_badge: "Best seller",
+                pricing_landing_title: "Landing page",
+                pricing_landing_desc: "A high-converting page for your product or service. A great start.",
+                pricing_landing_f1: "Modern design",
+                pricing_landing_f2: "Fully responsive",
+                pricing_landing_f3: "Fast loading",
+                pricing_landing_f4: "Basic SEO optimization",
+                pricing_complex_title: "Advanced landing",
+                pricing_complex_desc: "Quizzes, calculators, complex forms. Engage users in the process.",
+                pricing_complex_f1: "Everything from the basic landing",
+                pricing_complex_f2: "Interactive calculators",
+                pricing_complex_f3: "Multi-step forms (quizzes)",
+                pricing_complex_f4: "Analytics setup",
+                pricing_shop_title: "Online store",
+                pricing_shop_desc: "A full-fledged e-commerce platform (full-stack, like the AURA project).",
+                pricing_shop_f1: "Product catalog & cart",
+                pricing_shop_f2: "Online payments (Stripe/ЮKassa)",
+                pricing_shop_f3: "User account & admin panel",
+                pricing_shop_f4: "Node.js backend",
+                pricing_support: "Website support — $50/mo.",
+                price_landing: "$250 – $350",
+                price_complex: "$400 – $600",
+                price_shop: "$700 – $1000",
+                btn_order: "Order",
+                btn_more: "Details",
+                btn_close: "Close",
+
+                quiz_title: "Not sure what to choose?",
+                quiz_subtitle: "Take a short quiz and I will suggest the best option.",
+                quiz_q1: "1. What is your goal?",
+                quiz_q1_a1: "Sell a single product or service",
+                quiz_q1_a2: "Collect leads via quiz/calculator",
+                quiz_q1_a3: "Launch a full online store",
+                quiz_q2: "2. How urgent is the project?",
+                quiz_q2_a1: "Urgent! Needed within 2 weeks",
+                quiz_q2_a2: "About a month, no delays",
+                quiz_q2_a3: "No rush, quality first",
+                quiz_q3: "3. Do you have ready design or copy?",
+                quiz_q3_a1: "Yes, everything is ready (code only)",
+                quiz_q3_a2: "Some drafts, need help",
+                quiz_q3_a3: "No, need a full turnkey solution",
+                quiz_next: "Next",
+                quiz_back: "Back",
+                quiz_result: "See result",
+                quiz_result_title: "Your perfect match:",
+                quiz_result_desc: "A great choice to start. I will contact you to discuss details.",
+                quiz_result_btn: "Discuss in Telegram",
+
+                portfolio_title: "My <span class=\"metal-text\">work</span>",
+                soon_badge: "In development",
+
+                footer_title: "Ready to start?",
+                footer_desc: "Message me directly and we will discuss your project and timeline. I am always available.",
+                footer_btn: "Message me",
+
+                modal_support_label: "Additional service",
+                modal_support_value: "Website support — $50/mo."
+            },
+            de: {
+                nav_services: "Leistungen",
+                nav_pricing: "Preise",
+                nav_portfolio: "Arbeiten",
+                nav_contact: "Kontakt",
+
+                hero_badge: "Solo Developer · Digital Engineering",
+                hero_title: "Wir erschaffen digitale<br>Meisterwerke",
+                hero_subtitle: "Websites und Web-Apps mit React, Node.js und modernen Technologien. Direkter Kontakt zum Entwickler – ohne Vermittler und Bürokratie.",
+                hero_btn_pricing: "Preise ansehen",
+                hero_btn_portfolio: "Arbeiten ansehen",
+
+                services_title: "Was ich <span class=\"metal-text\">mache</span>",
+                service_frontend_title: "Frontend",
+                service_frontend_desc: "React, Next.js, TypeScript. Interfaces, die sofort laden und premium aussehen.",
+                service_backend_title: "Backend",
+                service_backend_desc: "Node.js, Express, PostgreSQL. Zuverlässige Architektur, Datenbanken und APIs unter der Haube.",
+                service_design_title: "UI/UX Design",
+                service_design_desc: "Mehr als nur schön. Wir gestalten Nutzererlebnisse, die Conversion steigern und die Marke stärken.",
+
+                pricing_title: "Transparente <span class=\"metal-text\">Preise</span>",
+                pricing_subtitle: "Ich arbeite allein. Sie zahlen für Qualität und Tempo, nicht für Büro und Manager.",
+                popular_badge: "Bestseller",
+                pricing_landing_title: "Landingpage",
+                pricing_landing_desc: "Eine verkaufsstarke Seite für Ihr Produkt oder Ihre Dienstleistung. Ein guter Start.",
+                pricing_landing_f1: "Modernes Design",
+                pricing_landing_f2: "Responsive für alle Geräte",
+                pricing_landing_f3: "Schnelle Ladezeit",
+                pricing_landing_f4: "Basis-SEO-Optimierung",
+                pricing_complex_title: "Komplexe Landingpage",
+                pricing_complex_desc: "Quizzes, Rechner, komplexe Formulare. Nutzer aktiv einbinden.",
+                pricing_complex_f1: "Alles aus der einfachen Landingpage",
+                pricing_complex_f2: "Interaktive Rechner",
+                pricing_complex_f3: "Mehrstufige Formulare (Quizzes)",
+                pricing_complex_f4: "Analytics-Einrichtung",
+                pricing_shop_title: "Online-Shop",
+                pricing_shop_desc: "Eine vollwertige E-Commerce-Plattform (Full-Stack, wie das AURA-Projekt).",
+                pricing_shop_f1: "Produktkatalog & Warenkorb",
+                pricing_shop_f2: "Online-Zahlung (Stripe/ЮKassa)",
+                pricing_shop_f3: "Kundenkonto & Admin-Panel",
+                pricing_shop_f4: "Backend mit Node.js",
+                pricing_support: "Website-Support — 40 €/Monat.",
+                price_landing: "180 € – 230 €",
+                price_complex: "280 € – 370 €",
+                price_shop: "500 € – 700 €",
+                btn_order: "Bestellen",
+                btn_more: "Details",
+                btn_close: "Schließen",
+
+                quiz_title: "Unsicher, was Sie wählen sollen?",
+                quiz_subtitle: "Machen Sie einen kurzen Test – ich empfehle die optimale Lösung.",
+                quiz_q1: "1. Was ist Ihr Ziel?",
+                quiz_q1_a1: "Ein Produkt oder eine Dienstleistung verkaufen",
+                quiz_q1_a2: "Anfragen über Quiz/Rechner sammeln",
+                quiz_q1_a3: "Einen vollwertigen Online-Shop starten",
+                quiz_q2: "2. Wie dringend ist das Projekt?",
+                quiz_q2_a1: "Dringend! In den nächsten 2 Wochen",
+                quiz_q2_a2: "Etwa ein Monat, ohne Verzögerungen",
+                quiz_q2_a3: "Keine Eile, Qualität zählt",
+                quiz_q3: "3. Haben Sie fertiges Design oder Texte?",
+                quiz_q3_a1: "Ja, alles fertig (nur Code nötig)",
+                quiz_q3_a2: "Einige Entwürfe, brauche Hilfe",
+                quiz_q3_a3: "Nein, Komplettlösung nötig",
+                quiz_next: "Weiter",
+                quiz_back: "Zurück",
+                quiz_result: "Ergebnis ansehen",
+                quiz_result_title: "Ihre ideale Lösung:",
+                quiz_result_desc: "Eine gute Wahl für den Start. Ich melde mich, um Details zu besprechen.",
+                quiz_result_btn: "In Telegram besprechen",
+
+                portfolio_title: "Meine <span class=\"metal-text\">Arbeiten</span>",
+                soon_badge: "In Entwicklung",
+
+                footer_title: "Bereit für den Start?",
+                footer_desc: "Schreiben Sie mir direkt – wir besprechen Ihr Projekt und die Fristen. Ich bin immer erreichbar.",
+                footer_btn: "Schreiben Sie mir",
+
+                modal_support_label: "Zusatzleistung",
+                modal_support_value: "Website-Support — 40 €/Monat."
+            }
+        };
+
+        const projectTranslations = {
+            'aura': {
+                ru: {
+                    title: "AURA E-Commerce",
+                    tech: "React / Node.js / Stripe API",
+                    description: `
+                        <p>Полноценная e-commerce платформа для премиального бренда техники.</p>
+                        <h4>Что было сделано:</h4>
+                        <ul>
+                            <li>Разработан кастомный дизайн с нуля в Figma и Canva.</li>
+                            <li>Написан фронтенд на React с использованием Redux для корзины.</li>
+                            <li>Создан бэкенд на Node.js (Express) с базой данных PostgreSQL.</li>
+                            <li>Настроена админ-панель для управления товарами.</li>
+                        </ul>
+                        <p><strong>Результат:</strong> Увеличение конверсии на 35% по сравнению со старым сайтом.</p>
+                    `
+                },
+                en: {
+                    title: "AURA E-Commerce",
+                    tech: "React / Node.js / Stripe API",
+                    description: `
+                        <p>A full e-commerce platform for a premium tech brand.</p>
+                        <h4>What was done:</h4>
+                        <ul>
+                            <li>Custom design created from scratch in Figma and Canva.</li>
+                            <li>Frontend built with React and Redux for the cart.</li>
+                            <li>Backend built with Node.js (Express) and PostgreSQL.</li>
+                            <li>Admin panel configured for product management.</li>
+                        </ul>
+                        <p><strong>Result:</strong> 35% conversion increase compared to the old website.</p>
+                    `
+                },
+                de: {
+                    title: "AURA E-Commerce",
+                    tech: "React / Node.js / Stripe API",
+                    description: `
+                        <p>Eine vollwertige E-Commerce-Plattform für eine Premium-Technikmarke.</p>
+                        <h4>Was gemacht wurde:</h4>
+                        <ul>
+                            <li>Individuelles Design von Grund auf in Figma und Canva erstellt.</li>
+                            <li>Frontend mit React und Redux für den Warenkorb entwickelt.</li>
+                            <li>Backend mit Node.js (Express) und PostgreSQL erstellt.</li>
+                            <li>Admin-Panel zur Produktverwaltung eingerichtet.</li>
+                        </ul>
+                        <p><strong>Ergebnis:</strong> 35 % höhere Conversion im Vergleich zur alten Website.</p>
+                    `
                 }
-                animateCursor();
-
-                document.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
-                document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
+            },
+            'yasno': {
+                ru: {
+                    title: "Ясно — Corporate Website",
+                    tech: "Next.js / Framer Motion",
+                    description: `
+                        <p>Корпоративный сайт для Стоматологии.</p>
+                        <h4>Что было сделано:</h4>
+                        <ul>
+                            <li>Создан премиальный дизайн в светлых тонах.</li>
+                            <li>Верстка на js с оптимизацией под SEO.</li>
+                            <li>Добавлены сложные анимации переходов на Framer Motion.</li>
+                            <li>Форма заявок на почту для сбора лидов.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "Ясно — Corporate Website",
+                    tech: "Next.js / Framer Motion",
+                    description: `
+                        <p>Corporate website for a dental clinic.</p>
+                        <h4>What was done:</h4>
+                        <ul>
+                            <li>Premium light-themed design created.</li>
+                            <li>JavaScript layout with SEO optimization.</li>
+                            <li>Complex page transition animations with Framer Motion.</li>
+                            <li>Email contact form for lead collection.</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "Ясно — Corporate Website",
+                    tech: "Next.js / Framer Motion",
+                    description: `
+                        <p>Unternehmenswebsite für eine Zahnklinik.</p>
+                        <h4>Was gemacht wurde:</h4>
+                        <ul>
+                            <li>Premium-Design in hellen Tönen erstellt.</li>
+                            <li>JavaScript-Layout mit SEO-Optimierung.</li>
+                            <li>Komplexe Seitenübergangsanimationen mit Framer Motion.</li>
+                            <li>E-Mail-Kontaktformular zur Lead-Sammlung.</li>
+                        </ul>
+                    `
+                }
+            },
+            'rift': {
+                ru: {
+                    title: "RIFT SHOP",
+                    tech: "Next.js / Node.js / E-Commerce",
+                    description: `
+                        <p>Стритвир-магазин с ограниченными дропами товаров.</p>
+                        <h4>Что было сделано:</h4>
+                        <ul>
+                            <li>Разработан агрессивный Бело-черный дизайн.</li>
+                            <li>Настроена высокая скорость загрузки страниц (Next.js SSG).</li>
+                            <li>Корзина которая не сбрасывается.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "RIFT SHOP",
+                    tech: "Next.js / Node.js / E-Commerce",
+                    description: `
+                        <p>Streetwear store with limited product drops.</p>
+                        <h4>What was done:</h4>
+                        <ul>
+                            <li>Aggressive black-and-white design developed.</li>
+                            <li>High page load speed configured (Next.js SSG).</li>
+                            <li>Persistent cart that does not reset.</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "RIFT SHOP",
+                    tech: "Next.js / Node.js / E-Commerce",
+                    description: `
+                        <p>Streetwear-Shop mit limitierten Produkt-Drops.</p>
+                        <h4>Was gemacht wurde:</h4>
+                        <ul>
+                            <li>Aggressives Schwarz-Weiß-Design entwickelt.</li>
+                            <li>Hohe Seitenladegeschwindigkeit eingerichtet (Next.js SSG).</li>
+                            <li>Warenkorb, der nicht zurückgesetzt wird.</li>
+                        </ul>
+                    `
+                }
+            },
+            'neknet': {
+                ru: {
+                    title: "NEKNET (In Development)",
+                    tech: "React / Node.js / WebSockets",
+                    description: `
+                        <p><strong>Внимание: Проект находится в активной разработке.</strong></p>
+                        <p>Анонимная социальная сеть с акцентом на приватность и безопасность.</p>
+                        <h4>Что уже сделано:</h4>
+                        <ul>
+                            <li>Спроектирован премиальный темный интерфейс (UI/UX).</li>
+                            <li>Написана фронтенд-часть на React (Лента, Треды, Профиль).</li>
+                            <li>Внедрена система мультиязычности (RU/EN) и тарифные планы.</li>
+                        </ul>
+                        <h4>В планах:</h4>
+                        <ul>
+                            <li>Создание серверной части на Node.js и базы данных.</li>
+                            <li>Система комментариев, лайков и репостов.</li>
+                            <li>Интеграция платежной системы.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "NEKNET (In Development)",
+                    tech: "React / Node.js / WebSockets",
+                    description: `
+                        <p><strong>Attention: The project is in active development.</strong></p>
+                        <p>An anonymous social network focused on privacy and security.</p>
+                        <h4>What is already done:</h4>
+                        <ul>
+                            <li>Premium dark interface (UI/UX) designed.</li>
+                            <li>React frontend written (Feed, Threads, Profile).</li>
+                            <li>Multi-language system (RU/EN) and pricing plans implemented.</li>
+                        </ul>
+                        <h4>Planned:</h4>
+                        <ul>
+                            <li>Node.js server side and database creation.</li>
+                            <li>Comments, likes and reposts system.</li>
+                            <li>Payment system integration.</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "NEKNET (In Development)",
+                    tech: "React / Node.js / WebSockets",
+                    description: `
+                        <p><strong>Achtung: Das Projekt befindet sich in aktiver Entwicklung.</strong></p>
+                        <p>Ein anonymes soziales Netzwerk mit Fokus auf Privatsphäre und Sicherheit.</p>
+                        <h4>Was bereits erledigt ist:</h4>
+                        <ul>
+                            <li>Premium-Dark-Interface (UI/UX) entworfen.</li>
+                            <li>React-Frontend geschrieben (Feed, Threads, Profil).</li>
+                            <li>Mehrsprachigkeitssystem (RU/EN) und Tarifpläne implementiert.</li>
+                        </ul>
+                        <h4>Geplant:</h4>
+                        <ul>
+                            <li>Node.js-Serverseite und Datenbank erstellen.</li>
+                            <li>System für Kommentare, Likes und Reposts.</li>
+                            <li>Integration des Zahlungssystems.</li>
+                        </ul>
+                    `
+                }
+            },
+            'project4': {
+                ru: {
+                    title: "The Eastern Escape",
+                    tech: "Next.js / Tailwind",
+                    description: `
+                        <p>Корпоративный лендинг для логистической компании.</p>
+                        <h4>Что было сделано:</h4>
+                        <ul>
+                            <li>Избавление от визуального шума и шаблонных паттернов.</li>
+                            <li>Типографическая иерархия в духе luxury.</li>
+                            <li>Кастомная графика вместо банальных цифр.</li>
+                            <li>Кинематографичная подача контента (Анимации).</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "The Eastern Escape",
+                    tech: "Next.js / Tailwind",
+                    description: `
+                        <p>Corporate landing page for a logistics company.</p>
+                        <h4>What was done:</h4>
+                        <ul>
+                            <li>Eliminated visual noise and template patterns.</li>
+                            <li>Luxury-inspired typographic hierarchy.</li>
+                            <li>Custom graphics instead of banal numbers.</li>
+                            <li>Cinematic content presentation (animations).</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "The Eastern Escape",
+                    tech: "Next.js / Tailwind",
+                    description: `
+                        <p>Corporate-Landingpage für ein Logistikunternehmen.</p>
+                        <h4>Was gemacht wurde:</h4>
+                        <ul>
+                            <li>Visuelles Rauschen und Template-Muster beseitigt.</li>
+                            <li>Typografische Hierarchie im Luxus-Stil.</li>
+                            <li>Individuelle Grafiken statt banaler Zahlen.</li>
+                            <li>Kinematografische Inhaltspräsentation (Animationen).</li>
+                        </ul>
+                    `
+                }
+            },
+            'project5': {
+                ru: {
+                    title: "NEKNET Site",
+                    tech: "CSS3 / JavaScript (ES6+)",
+                    description: `
+                        <p>Короткий лендинг для презентации соцсети.</p>
+                        <h4>Что было сделано:</h4>
+                        <ul>
+                            <li>Создан премиальный дизайн в стиле "Dark Cyberpunk".</li>
+                            <li>Реализована интерактивная карусель (Showcase).</li>
+                            <li>Спроектирована структура для презентации продукта.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "NEKNET Site",
+                    tech: "CSS3 / JavaScript (ES6+)",
+                    description: `
+                        <p>Short landing page to present the social network.</p>
+                        <h4>What was done:</h4>
+                        <ul>
+                            <li>Premium "Dark Cyberpunk" style design created.</li>
+                            <li>Interactive carousel (Showcase) implemented.</li>
+                            <li>Structure designed to present the product.</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "NEKNET Site",
+                    tech: "CSS3 / JavaScript (ES6+)",
+                    description: `
+                        <p>Kurze Landingpage zur Präsentation des sozialen Netzwerks.</p>
+                        <h4>Was gemacht wurde:</h4>
+                        <ul>
+                            <li>Premium-Design im Stil "Dark Cyberpunk" erstellt.</li>
+                            <li>Interaktive Karussell (Showcase) implementiert.</li>
+                            <li>Struktur zur Produktpräsentation entworfen.</li>
+                        </ul>
+                    `
+                }
             }
+        };
 
-            
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-
-            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-            
-            const hero = document.querySelector('.hero');
-            const orbs = document.querySelectorAll('.orb');
-
-            if (hero && orbs.length && window.matchMedia('(pointer: fine)').matches) {
-                hero.addEventListener('mousemove', (e) => {
-                    const x = (window.innerWidth / 2 - e.clientX) / 50;
-                    const y = (window.innerHeight / 2 - e.clientY) / 50;
-
-                    orbs.forEach(orb => {
-                        const speed = parseFloat(orb.dataset.speed) || 0.03;
-                        orb.style.transform = `translate(${x * speed * 30}px, ${y * speed * 30}px)`;
-                    });
-                });
-
-                hero.addEventListener('mouseleave', () => {
-                    orbs.forEach(orb => orb.style.transform = 'translate(0, 0)');
-                });
+        const pricingTranslations = {
+            'landing': {
+                ru: {
+                    title: "Лендинг",
+                    price: "20 000 – 25 000 ₽",
+                    description: `
+                        <p>Продающая страница для вашего продукта или услуги. Отличный старт для бизнеса.</p>
+                        <h4>Что входит в пакет:</h4>
+                        <ul>
+                            <li>Современный дизайн (адаптив под все устройства)</li>
+                            <li>Быстрая загрузка и оптимизация</li>
+                            <li>Базовая SEO-оптимизация</li>
+                            <li>До 5 смысловых блоков (hero, преимущества, отзывы, CTA, контакты)</li>
+                            <li>Форма обратной связи</li>
+                        </ul>
+                        <h4>Примерные сроки:</h4>
+                        <ul>
+                            <li>3–5 рабочих дней</li>
+                        </ul>
+                        <h4>Дополнительно:</h4>
+                        <ul>
+                            <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "Landing page",
+                    price: "$250 – $350",
+                    description: `
+                        <p>A high-converting page for your product or service. A great start for your business.</p>
+                        <h4>What's included:</h4>
+                        <ul>
+                            <li>Modern design (fully responsive)</li>
+                            <li>Fast loading and optimization</li>
+                            <li>Basic SEO optimization</li>
+                            <li>Up to 5 content blocks (hero, benefits, reviews, CTA, contacts)</li>
+                            <li>Contact form</li>
+                        </ul>
+                        <h4>Estimated timeline:</h4>
+                        <ul>
+                            <li>3–5 business days</li>
+                        </ul>
+                        <h4>Additional:</h4>
+                        <ul>
+                            <li>Website support — $50/mo.</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "Landingpage",
+                    price: "180 € – 230 €",
+                    description: `
+                        <p>Eine verkaufsstarke Seite für Ihr Produkt oder Ihre Dienstleistung. Ein guter Start für Ihr Unternehmen.</p>
+                        <h4>Im Paket enthalten:</h4>
+                        <ul>
+                            <li>Modernes Design (vollständig responsiv)</li>
+                            <li>Schnelle Ladezeit und Optimierung</li>
+                            <li>Basis-SEO-Optimierung</li>
+                            <li>Bis zu 5 Inhaltsblöcke (Hero, Vorteile, Bewertungen, CTA, Kontakte)</li>
+                            <li>Kontaktformular</li>
+                        </ul>
+                        <h4>Geschätzte Dauer:</h4>
+                        <ul>
+                            <li>3–5 Werktage</li>
+                        </ul>
+                        <h4>Zusätzlich:</h4>
+                        <ul>
+                            <li>Website-Support — 40 €/Monat.</li>
+                        </ul>
+                    `
+                }
+            },
+            'complex': {
+                ru: {
+                    title: "Сложный лендинг",
+                    price: "30 000 – 35 000 ₽",
+                    description: `
+                        <p>Квизы, калькуляторы, сложные формы. Вовлекаем пользователя в процесс и собираем заявки.</p>
+                        <h4>Что входит в пакет:</h4>
+                        <ul>
+                            <li>Всё из простого лендинга</li>
+                            <li>Интерактивные калькуляторы</li>
+                            <li>Многошаговые формы (квизы)</li>
+                            <li>Настройка аналитики (Яндекс.Метрика / Google Analytics)</li>
+                            <li>До 8 смысловых блоков</li>
+                            <li>Интеграция с Telegram-ботом или почтой</li>
+                        </ul>
+                        <h4>Примерные сроки:</h4>
+                        <ul>
+                            <li>7–10 рабочих дней</li>
+                        </ul>
+                        <h4>Дополнительно:</h4>
+                        <ul>
+                            <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "Advanced landing",
+                    price: "$400 – $600",
+                    description: `
+                        <p>Quizzes, calculators, complex forms. Engage users and collect leads.</p>
+                        <h4>What's included:</h4>
+                        <ul>
+                            <li>Everything from the basic landing</li>
+                            <li>Interactive calculators</li>
+                            <li>Multi-step forms (quizzes)</li>
+                            <li>Analytics setup (Yandex.Metrica / Google Analytics)</li>
+                            <li>Up to 8 content blocks</li>
+                            <li>Integration with Telegram bot or email</li>
+                        </ul>
+                        <h4>Estimated timeline:</h4>
+                        <ul>
+                            <li>7–10 business days</li>
+                        </ul>
+                        <h4>Additional:</h4>
+                        <ul>
+                            <li>Website support — $50/mo.</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "Komplexe Landingpage",
+                    price: "280 € – 370 €",
+                    description: `
+                        <p>Quizzes, Rechner, komplexe Formulare. Nutzer aktiv einbinden und Anfragen sammeln.</p>
+                        <h4>Im Paket enthalten:</h4>
+                        <ul>
+                            <li>Alles aus der einfachen Landingpage</li>
+                            <li>Interaktive Rechner</li>
+                            <li>Mehrstufige Formulare (Quizzes)</li>
+                            <li>Analytics-Einrichtung (Yandex.Metrica / Google Analytics)</li>
+                            <li>Bis zu 8 Inhaltsblöcke</li>
+                            <li>Integration mit Telegram-Bot oder E-Mail</li>
+                        </ul>
+                        <h4>Geschätzte Dauer:</h4>
+                        <ul>
+                            <li>7–10 Werktage</li>
+                        </ul>
+                        <h4>Zusätzlich:</h4>
+                        <ul>
+                            <li>Website-Support — 40 €/Monat.</li>
+                        </ul>
+                    `
+                }
+            },
+            'shop': {
+                ru: {
+                    title: "Интернет-магазин",
+                    price: "50 000 – 70 000 ₽",
+                    description: `
+                        <p>Полноценная e-commerce платформа (фуллстек, как проект AURA).</p>
+                        <h4>Что входит в пакет:</h4>
+                        <ul>
+                            <li>Каталог товаров и корзина</li>
+                            <li>Онлайн-оплата (Stripe / ЮKassa)</li>
+                            <li>Личный кабинет и админка</li>
+                            <li>Backend на Node.js</li>
+                            <li>Неограниченное количество блоков и страниц</li>
+                            <li>Интеграция с CRM или Telegram-уведомлениями</li>
+                        </ul>
+                        <h4>Примерные сроки:</h4>
+                        <ul>
+                            <li>14–21 рабочий день</li>
+                        </ul>
+                        <h4>Дополнительно:</h4>
+                        <ul>
+                            <li>Поддержка сайта — 2 000 ₽/мес.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: "Online store",
+                    price: "$700 – $1000",
+                    description: `
+                        <p>A full-fledged e-commerce platform (full-stack, like the AURA project).</p>
+                        <h4>What's included:</h4>
+                        <ul>
+                            <li>Product catalog & cart</li>
+                            <li>Online payments (Stripe / ЮKassa)</li>
+                            <li>User account & admin panel</li>
+                            <li>Node.js backend</li>
+                            <li>Unlimited blocks and pages</li>
+                            <li>Integration with CRM or Telegram notifications</li>
+                        </ul>
+                        <h4>Estimated timeline:</h4>
+                        <ul>
+                            <li>14–21 business days</li>
+                        </ul>
+                        <h4>Additional:</h4>
+                        <ul>
+                            <li>Website support — $50/mo.</li>
+                        </ul>
+                    `
+                },
+                de: {
+                    title: "Online-Shop",
+                    price: "500 € – 700 €",
+                    description: `
+                        <p>Eine vollwertige E-Commerce-Plattform (Full-Stack, wie das AURA-Projekt).</p>
+                        <h4>Im Paket enthalten:</h4>
+                        <ul>
+                            <li>Produktkatalog & Warenkorb</li>
+                            <li>Online-Zahlung (Stripe / ЮKassa)</li>
+                            <li>Kundenkonto & Admin-Panel</li>
+                            <li>Backend mit Node.js</li>
+                            <li>Unbegrenzte Blöcke und Seiten</li>
+                            <li>Integration mit CRM oder Telegram-Benachrichtigungen</li>
+                        </ul>
+                        <h4>Geschätzte Dauer:</h4>
+                        <ul>
+                            <li>14–21 Werktage</li>
+                        </ul>
+                        <h4>Zusätzlich:</h4>
+                        <ul>
+                            <li>Website-Support — 40 €/Monat.</li>
+                        </ul>
+                    `
+                }
             }
+        };
 
-            
-            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+        let currentLang = localStorage.getItem('nekweb_lang') || 'ru';
+        let currentProjectId = null;
+        let currentPricingId = null;
 
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const target = document.querySelector(targetId);
-                    if (!target) return;
+        function applyLanguage(lang) {
+            const dict = translations[lang] || translations.ru;
 
-                    e.preventDefault();
-                    if (targetId === '#hero') {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else {
-                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
-                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-                    }
-                });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
             });
 
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            document.documentElement.lang = lang;
+            currentLang = lang;
+            localStorage.setItem('nekweb_lang', lang);
+
             
-            const nav = document.querySelector('.navbar');
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.pageYOffset;
-                if (currentScroll > 100) {
-                    nav.style.background = 'rgba(5, 5, 5, 0.9)';
-                    nav.style.padding = '12px 50px';
-                } else {
-                    nav.style.background = 'rgba(5, 5, 5, 0.6)';
-                    nav.style.padding = '20px 50px';
-                }
-            }, { passive: true });
+            if (document.getElementById('projectModal').classList.contains('active') && currentProjectId) {
+                openModal(currentProjectId);
+            }
 
-        });
+            if (document.getElementById('pricingModal').classList.contains('active') && currentPricingId) {
+                openPricingModal(currentPricingId);
+            }
+        }
 
-       
+        function setLanguage(lang) {
+            applyLanguage(lang);
+        }
+
+        
         let quizData = { 1: null, 2: null, 3: null };
         const totalSteps = 3;
         const progressBar = document.getElementById('quizProgressBar');
@@ -1646,29 +2379,41 @@
             let title = "", price = "", desc = "", tgText = "";
 
             if (quizData[1] === 'landing') {
-                title = "Простой лендинг";
-                price = "15 000 – 20 000 ₽";
-                desc = "Идеально для быстрой продажи одного продукта или услуги. Я сделаю его стильным и конверсионным.";
-                tgText = "Привет! Прошел квиз на NekWeb. Хочу простой лендинг. ";
+                title = currentLang === 'ru' ? "Простой лендинг" : (currentLang === 'en' ? "Basic landing" : "Einfache Landingpage");
+                price = currentLang === 'ru' ? "20 000 – 25 000 ₽" : (currentLang === 'en' ? "$250 – $350" : "180 € – 230 €");
+                desc = currentLang === 'ru'
+                    ? "Идеально для быстрой продажи одного продукта или услуги."
+                    : (currentLang === 'en'
+                        ? "Perfect for quickly selling a single product or service."
+                        : "Ideal für den schnellen Verkauf eines Produkts oder einer Dienstleistung.");
+                tgText = "Hello! I took the quiz on NekWeb. I want a basic landing page. ";
             } else if (quizData[1] === 'complex') {
-                title = "Сложный лендинг";
-                price = "25 000 – 35 000 ₽";
-                desc = "Квизы, калькуляторы и сложные формы — отличный способ вовлечь клиента и собрать заявки.";
-                tgText = "Привет! Прошел квиз на NekWeb. Хочу сложный лендинг. ";
+                title = currentLang === 'ru' ? "Сложный лендинг" : (currentLang === 'en' ? "Advanced landing" : "Komplexe Landingpage");
+                price = currentLang === 'ru' ? "30 000 – 35 000 ₽" : (currentLang === 'en' ? "$400 – $600" : "280 € – 370 €");
+                desc = currentLang === 'ru'
+                    ? "Квизы, калькуляторы и сложные формы — отличный способ вовлечь клиента."
+                    : (currentLang === 'en'
+                        ? "Quizzes, calculators and complex forms — a great way to engage clients."
+                        : "Quizzes, Rechner und komplexe Formulare – ideal, um Kunden zu binden.");
+                tgText = "Hello! I took the quiz on NekWeb. I want an advanced landing page. ";
             } else if (quizData[1] === 'shop') {
-                title = "Интернет-магазин";
-                price = "40 000 – 60 000 ₽";
-                desc = "Полноценная e-commerce платформа. Каталог, корзина, оплата — всё под ключ.";
-                tgText = "Привет! Прошел квиз на NekWeb. Хочу интернет-магазин. ";
+                title = currentLang === 'ru' ? "Интернет-магазин" : (currentLang === 'en' ? "Online store" : "Online-Shop");
+                price = currentLang === 'ru' ? "50 000 – 70 000 ₽" : (currentLang === 'en' ? "$700 – $1000" : "500 € – 700 €");
+                desc = currentLang === 'ru'
+                    ? "Полноценная e-commerce платформа. Каталог, корзина, оплата — всё под ключ."
+                    : (currentLang === 'en'
+                        ? "A full e-commerce platform. Catalog, cart, payments — all turnkey."
+                        : "Eine vollwertige E-Commerce-Plattform. Katalog, Warenkorb, Zahlung – alles schlüsselfertig.");
+                tgText = "Hello! I took the quiz on NekWeb. I want an online store. ";
             }
 
-            if (quizData[2] === 'fast') tgText += "Сроки горят (нужно быстро). ";
-            if (quizData[3] === 'nothing') tgText += "Дизайн и тексты нужны под ключ.";
+            if (quizData[2] === 'fast') tgText += "Urgent deadline. ";
+            if (quizData[3] === 'nothing') tgText += "Design and copy needed turnkey.";
 
             resultTitle.textContent = title;
             resultPrice.textContent = price;
             resultDesc.textContent = desc;
-            
+
             const encodedText = encodeURIComponent(tgText);
             resultBtn.href = `https://t.me/Epepqjd?text=${encodedText}`;
 
@@ -1676,126 +2421,39 @@
         }
 
        
-        const projects = {
-            'aura': {
-                title: "AURA E-Commerce",
-                tech: "React / Node.js / Stripe API",
-                images: ["images/1.png", "images/3.png", "images/4.png", "images/5.png", "images/6.png", "images/7.png", "images/8.png", "images/9.png", "images/10.png", "images/11.png", "images/12.png", "images/13.png", "images/14.png", "images/15.png", "images/16.png"],
-                description: `
-                    <p>Полноценная e-commerce платформа для премиального бренда техники.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Разработан кастомный дизайн с нуля в Figma и Canva.</li>
-                        <li>Написан фронтенд на React с использованием Redux для корзины.</li>
-                        <li>Создан бэкенд на Node.js (Express) с базой данных PostgreSQL.</li>
-                        <li>Настроена админ-панель для управления товарами.</li>
-                    </ul>
-                    <p><strong>Результат:</strong> Увеличение конверсии на 35% по сравнению со старым сайтом.</p>
-                `
-            },
-            'yasno': {
-                title: "Ясно — Corporate Website",
-                tech: "Next.js / Framer Motion",
-                images: ["images/S1.png", "images/S2.png", "images/S3.png", "images/S4.png", "images/S5.png", "images/S6.png"],
-                description: `
-                    <p>Корпоративный сайт для Стоматологии.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Создан премиальный дизайн в светлых тонах.</li>
-                        <li>Верстка на js с оптимизацией под SEO.</li>
-                        <li>Добавлены сложные анимации переходов на Framer Motion.</li>
-                        <li>Форма заявок на почту для сбора лидов.</li>
-                    </ul>
-                `
-            },
-            'rift': {
-                title: "RIFT SHOP",
-                tech: "Next.js / Node.js / E-Commerce",
-                images: ["images/RIFT1.png", "images/RIFT2.png", "images/RIFT3.png", "images/RIFT4.png", "images/RIFT5.png", "images/RIFT6.png", "images/RIFT7.png", "images/RIFT8.png"],
-                description: `
-                    <p>Стритвир-магазин с ограниченными дропами товаров.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Разработан агрессивный Бело-черный дизайн.</li>
-                        <li>Настроена высокая скорость загрузки страниц (Next.js SSG).</li>
-                        <li>Корзина которая не сбрасывается.</li>
-                    </ul>
-                `         
-            },
-            'neknet': {
-                title: "NEKNET (In Development)",
-                tech: "React / Node.js / WebSockets",
-                images: ["images/NEEK1.png", "images/NEEK2.png", "images/NEEK3.png", "images/NEEK4.png", "images/NEEK5.png", "images/NEEK6.png"],
-                description: `
-                    <p><strong>Внимание: Проект находится в активной разработке.</strong></p>
-                    <p>Анонимная социальная сеть с акцентом на приватность и безопасность.</p>
-                    <h4>Что уже сделано:</h4>
-                    <ul>
-                        <li>Спроектирован премиальный темный интерфейс (UI/UX).</li>
-                        <li>Написана фронтенд-часть на React (Лента, Треды, Профиль).</li>
-                        <li>Внедрена система мультиязычности (RU/EN) и тарифные планы.</li>
-                    </ul>
-                    <h4>В планах:</h4>
-                    <ul>
-                        <li>Создание серверной части на Node.js и базы данных.</li>
-                        <li>Система комментариев, лайков и репостов.</li>
-                        <li>Интеграция платежной системы.</li>
-                    </ul>
-                `
-            },
-            'project4': {
-                title: "The Eastern Escape",
-                tech: "Next.js / Tailwind",
-                images: ["images/asia1.png", "images/asia2.png", "images/asia3.png", "images/asia4.png", "images/asia5.png", "images/asia6.png", "images/asia7.png", "images/asia8.png"], 
-                description: `
-                    <p>Корпоративный лендинг для логистической компании.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Избавление от визуального шума и шаблонных паттернов.</li>
-                        <li>Типографическая иерархия в духе luxury.</li>
-                        <li>Кастомная графика вместо банальных цифр.</li>
-                        <li>Кинематографичная подача контента (Анимации).</li>
-                    </ul>
-                `
-            },
-            'project5': {
-                title: "NEKNET Site",
-                tech: "CSS3 / JavaScript (ES6+)",
-                images: ["images/Net1.png", "images/Net2.png", "images/Net3.png", "images/Net4.png", "images/Net5.png"], 
-                description: `
-                    <p>Короткий лендинг для презентации соцсети.</p>
-                    <h4>Что было сделано:</h4>
-                    <ul>
-                        <li>Создан премиальный дизайн в стиле "Dark Cyberpunk".</li>
-                        <li>Реализована интерактивная карусель (Showcase).</li>
-                        <li>Спроектирована структура для презентации продукта.</li>
-                    </ul>
-                `
-            }
+        const projectsImages = {
+            'aura': ["images/1.png", "images/3.png", "images/4.png", "images/5.png", "images/6.png", "images/7.png", "images/8.png", "images/9.png", "images/10.png", "images/11.png", "images/12.png", "images/13.png", "images/14.png", "images/15.png", "images/16.png"],
+            'yasno': ["images/S1.png", "images/S2.png", "images/S3.png", "images/S4.png", "images/S5.png", "images/S6.png"],
+            'rift': ["images/RIFT1.png", "images/RIFT2.png", "images/RIFT3.png", "images/RIFT4.png", "images/RIFT5.png", "images/RIFT6.png", "images/RIFT7.png", "images/RIFT8.png"],
+            'neknet': ["images/NEEK1.png", "images/NEEK2.png", "images/NEEK3.png", "images/NEEK4.png", "images/NEEK5.png", "images/NEEK6.png"],
+            'project4': ["images/asia1.png", "images/asia2.png", "images/asia3.png", "images/asia4.png", "images/asia5.png", "images/asia6.png", "images/asia7.png", "images/asia8.png"],
+            'project5': ["images/Net1.png", "images/Net2.png", "images/Net3.png", "images/Net4.png", "images/Net5.png"]
         };
 
-        let currentProject = null;
         let currentImageIndex = 0;
 
         function openModal(projectId) {
-            currentProject = projects[projectId];
-            if (!currentProject) return;
+            const projectData = projectTranslations[projectId];
+            if (!projectData) return;
 
+            currentProjectId = projectId;
+            const langData = projectData[currentLang] || projectData.ru;
             currentImageIndex = 0;
-            
-            document.getElementById('modalTitle').textContent = currentProject.title;
-            document.getElementById('modalTech').textContent = currentProject.tech;
-            document.getElementById('modalDesc').innerHTML = currentProject.description;
-            
+
+            document.getElementById('modalTitle').textContent = langData.title;
+            document.getElementById('modalTech').textContent = langData.tech;
+            document.getElementById('modalDesc').innerHTML = langData.description;
+
             updateModalImage();
 
             document.getElementById('projectModal').classList.add('active');
-            document.body.style.overflow = 'hidden'; 
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
             document.getElementById('projectModal').classList.remove('active');
-            document.body.style.overflow = ''; 
+            document.body.style.overflow = '';
+            currentProjectId = null;
         }
 
         document.getElementById('projectModal').addEventListener('click', function(e) {
@@ -1815,18 +2473,19 @@
 
         function updateModalImage() {
             const imgElement = document.getElementById('modalImage');
-            
-            if (!currentProject.images || currentProject.images.length === 0) {
-                imgElement.src = ""; 
-                imgElement.style.display = 'none'; 
+            const images = projectsImages[currentProjectId] || [];
+
+            if (images.length === 0) {
+                imgElement.src = "";
+                imgElement.style.display = 'none';
             } else {
-                imgElement.style.display = 'block'; 
-                imgElement.src = currentProject.images[currentImageIndex];
-                imgElement.alt = currentProject.title;
+                imgElement.style.display = 'block';
+                imgElement.src = images[currentImageIndex];
+                imgElement.alt = currentProjectId;
             }
-            
+
             const navs = document.querySelectorAll('.gallery-nav');
-            if (!currentProject.images || currentProject.images.length <= 1) {
+            if (images.length <= 1) {
                 navs.forEach(nav => nav.style.display = 'none');
             } else {
                 navs.forEach(nav => nav.style.display = 'flex');
@@ -1834,99 +2493,31 @@
         }
 
         function changeSlide(direction) {
-            if (!currentProject || !currentProject.images || currentProject.images.length <= 1) return;
+            const images = projectsImages[currentProjectId] || [];
+            if (images.length <= 1) return;
 
             currentImageIndex += direction;
 
-            if (currentImageIndex >= currentProject.images.length) {
+            if (currentImageIndex >= images.length) {
                 currentImageIndex = 0;
             } else if (currentImageIndex < 0) {
-                currentImageIndex = currentProject.images.length - 1;
+                currentImageIndex = images.length - 1;
             }
 
             updateModalImage();
         }
 
-        
-        const pricingPackages = {
-            'landing': {
-                title: "Лендинг",
-                price: "15 000 – 20 000 ₽",
-                description: `
-                    <p>Продающая страница для вашего продукта или услуги. Отличный старт для бизнеса.</p>
-                    <h4>Что входит в пакет:</h4>
-                    <ul>
-                        <li>Современный дизайн (адаптив под все устройства)</li>
-                        <li>Быстрая загрузка и оптимизация</li>
-                        <li>Базовая SEO-оптимизация</li>
-                        <li>До 5 смысловых блоков (hero, преимущества, отзывы, CTA, контакты)</li>
-                        <li>Форма обратной связи</li>
-                    </ul>
-                    <h4>Примерные сроки:</h4>
-                    <ul>
-                        <li>2–3 рабочих дня</li>
-                    </ul>
-                    <h4>Дополнительно:</h4>
-                    <ul>
-                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
-                    </ul>
-                `
-            },
-            'complex': {
-                title: "Сложный лендинг",
-                price: "25 000 – 35 000 ₽",
-                description: `
-                    <p>Квизы, калькуляторы, сложные формы. Вовлекаем пользователя в процесс и собираем заявки.</p>
-                    <h4>Что входит в пакет:</h4>
-                    <ul>
-                        <li>Всё из простого лендинга</li>
-                        <li>Интерактивные калькуляторы</li>
-                        <li>Многошаговые формы (квизы)</li>
-                        <li>Настройка аналитики (Яндекс.Метрика / Google Analytics)</li>
-                        <li>До 8 смысловых блоков</li>
-                    </ul>
-                    <h4>Примерные сроки:</h4>
-                    <ul>
-                        <li>5–7 рабочих дней</li>
-                    </ul>
-                    <h4>Дополнительно:</h4>
-                    <ul>
-                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
-                    </ul>
-                `
-            },
-            'shop': {
-                title: "Интернет-магазин",
-                price: "40 000 – 60 000 ₽",
-                description: `
-                    <p>Полноценная e-commerce платформа (фуллстек, как проект AURA).</p>
-                    <h4>Что входит в пакет:</h4>
-                    <ul>
-                        <li>Каталог товаров и корзина</li>
-                        <li>Онлайн-оплата (Stripe / ЮKassa)</li>
-                        <li>Личный кабинет и админка</li>
-                        <li>Backend на Node.js</li>
-                        <li>Неограниченное количество блоков и страниц</li>
-                    </ul>
-                    <h4>Примерные сроки:</h4>
-                    <ul>
-                        <li>7–14 рабочий день</li>
-                    </ul>
-                    <h4>Дополнительно:</h4>
-                    <ul>
-                        <li>Поддержка сайта — 2 000 ₽/мес.</li>
-                    </ul>
-                `
-            }
-        };
-
+      
         function openPricingModal(packageId) {
-            const pkg = pricingPackages[packageId];
-            if (!pkg) return;
+            const pkgData = pricingTranslations[packageId];
+            if (!pkgData) return;
 
-            document.getElementById('pricingModalTitle').textContent = pkg.title;
-            document.getElementById('pricingModalPrice').textContent = pkg.price;
-            document.getElementById('pricingModalDesc').innerHTML = pkg.description;
+            currentPricingId = packageId;
+            const langData = pkgData[currentLang] || pkgData.ru;
+
+            document.getElementById('pricingModalTitle').textContent = langData.title;
+            document.getElementById('pricingModalPrice').textContent = langData.price;
+            document.getElementById('pricingModalDesc').innerHTML = langData.description;
 
             document.getElementById('pricingModal').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -1935,6 +2526,7 @@
         function closePricingModal() {
             document.getElementById('pricingModal').classList.remove('active');
             document.body.style.overflow = '';
+            currentPricingId = null;
         }
 
         document.getElementById('pricingModal').addEventListener('click', function(e) {
@@ -1945,6 +2537,96 @@
             if (e.key === 'Escape' && document.getElementById('pricingModal').classList.contains('active')) {
                 closePricingModal();
             }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLanguage(currentLang);
+
+
+            const cursorGlow = document.getElementById('cursorGlow');
+            if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+                let mouseX = 0, mouseY = 0;
+                let currentX = 0, currentY = 0;
+                const ease = 0.15;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                function animateCursor() {
+                    currentX += (mouseX - currentX) * ease;
+                    currentY += (mouseY - currentY) * ease;
+                    cursorGlow.style.left = currentX + 'px';
+                    cursorGlow.style.top = currentY + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+
+                document.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
+                document.addEventListener('mouseenter', () => cursorGlow.style.opacity = '1');
+            }
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            const hero = document.querySelector('.hero');
+            const orbs = document.querySelectorAll('.orb');
+
+            if (hero && orbs.length && window.matchMedia('(pointer: fine)').matches) {
+                hero.addEventListener('mousemove', (e) => {
+                    const x = (window.innerWidth / 2 - e.clientX) / 50;
+                    const y = (window.innerHeight / 2 - e.clientY) / 50;
+
+                    orbs.forEach(orb => {
+                        const speed = parseFloat(orb.dataset.speed) || 0.03;
+                        orb.style.transform = `translate(${x * speed * 30}px, ${y * speed * 30}px)`;
+                    });
+                });
+
+                hero.addEventListener('mouseleave', () => {
+                    orbs.forEach(orb => orb.style.transform = 'translate(0, 0)');
+                });
+            }
+
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (!target) return;
+
+                    e.preventDefault();
+                    if (targetId === '#hero') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            const nav = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 100) {
+                    nav.style.background = 'rgba(5, 5, 5, 0.9)';
+                    nav.style.padding = '12px 50px';
+                } else {
+                    nav.style.background = 'rgba(5, 5, 5, 0.6)';
+                    nav.style.padding = '20px 50px';
+                }
+            }, { passive: true });
         });
     </script>
 </body>
